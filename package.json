@@ -1,0 +1,17 @@
+{
+  "name": "sn-profile-cards",
+  "version": "0.1.0",
+  "description": "Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub Action.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint": "node scripts/lint.js",
+    "fetch": "node src/fetch.js",
+    "render": "node src/render.js"
+  }
+}

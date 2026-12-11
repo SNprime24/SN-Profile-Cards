@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11T19:00:00Z",
+  "platforms": {
+    "github": {
+      "username": "sample-user",
+      "fetchedAt": "2026-12-11T19:00:00Z",
+      "stale": false,
+      "data": {
+        "name": "Sample User",
+        "followers": 42,
+        "publicRepos": 12,
+        "totalStars": 87,
+        "totalCommits": 640,
+        "totalPullRequests": 35,
+        "totalIssues": 18,
+        "contributions": {
+          "total": 812,
+          "currentStreak": {
+            "length": 5,
+            "start": "2026-12-07",
+            "end": "2026-12-11"
+          },
+          "longestStreak": {
+            "length": 21,
+            "start": "2026-03-02",
+            "end": "2026-03-22"
+          },
+          "calendar": [
+            {
+              "date": "2026-11-28",
+              "count": 3
+            },
+            {
+              "date": "2026-11-29",
+              "count": 0
+            },
+            {
+              "date": "2026-11-30",
+              "count": 1
+            },
+            {
+              "date": "2026-12-01",
+              "count": 4
+            },
+            {
+              "date": "2026-12-02",
+              "count": 2
+            },
+            {
+              "date": "2026-12-03",
+              "count": 0
+            },
+            {
+              "date": "2026-12-04",
+              "count": 0
+            },
+            {
+              "date": "2026-12-05",
+              "count": 5
+            },
+            {
+              "date": "2026-12-06",
+              "count": 0
+            },
+            {
+              "date": "2026-12-07",
+              "count": 2
+            },
+            {
+              "date": "2026-12-08",
+              "count": 6
+            },
+            {
+              "date": "2026-12-09",
+              "count": 1
+            },
+            {
+              "date": "2026-12-10",
+              "count": 3
+            },
+            {
+              "date": "2026-12-11",
+              "count": 2
+            }
+          ]
+        },
+        "topRepos": [
+          {
+            "name": "sample-compiler",
+            "description": "A small compiler for a toy language.",
+            "stars": 31,
+            "forks": 4,
+            "language": "C++",
+            "languageColor": "#f34b7d"
+          },
+          {
+            "name": "sample-ml-model",
+            "description": "Language detection with a small model.",
+            "stars": 22,
+            "forks": 3,
+            "language": "Python",
+            "languageColor": "#3572A5"
+          },
+          {
+            "name": "sample-web-app",
+            "description": null,
+            "stars": 9,
+            "forks": 1,
+            "language": "JavaScript",
+            "languageColor": "#f1e05a"
+          },
+          {
+            "name": "sample-notes",
+            "description": "Notes, with no code.",
+            "stars": 2,
+            "forks": 0,
+            "language": null,
+            "languageColor": null
+          }
+        ],
+        "languages": [
+          {
+            "name": "C++",
+            "color": "#f34b7d",
+            "percent": 44.5
+          },
+          {
+            "name": "Python",
+            "color": "#3572A5",
+            "percent": 30.2
+          },
+          {
+            "name": "JavaScript",
+            "color": "#f1e05a",
+            "percent": 20.1
+          },
+          {
+            "name": "Shell",
+            "color": "#89e051",
+            "percent": 5.2
+          }
+        ]
+      }
+    },
+    "leetcode": {
+      "username": "sample-user",
+      "fetchedAt": "2026-12-11T19:00:00Z",
+      "stale": false,
+      "data": {
+        "ranking": 51234,
+        "solved": {
+          "all": 600,
+          "easy": 220,
+          "medium": 320,
+          "hard": 60
+        },
+        "totals": {
+          "all": 3500,
+          "easy": 880,
+          "medium": 1830,
+          "hard": 790
+        },
+        "contest": {
+          "rating": 1750.25,
+          "globalRanking": 80123,
+          "attended": 40,
+          "topPercentage": 12.5
+        }
+      }
+    },
+    "codeforces": {
+      "username": "sample-user",
+      "fetchedAt": "2026-12-11T19:00:00Z",
+      "stale": false,
+      "data": {
+        "rating": 1480,
+        "maxRating": 1512,
+        "rank": "specialist",
+        "maxRank": "specialist",
+        "contests": 4,
+        "history": [
+          {
+            "contestId": 1001,
+            "name": "Sample Round 1 (Div. 2)",
+            "date": "2026-01-10",
+            "rating": 1200
+          },
+          {
+            "contestId": 1002,
+            "name": "Sample Round 2 (Div. 2)",
+            "date": "2026-03-14",
+            "rating": 1350
+          },
+          {
+            "contestId": 1003,
+            "name": "Sample Round 3 (Div. 2)",
+            "date": "2026-06-20",
+            "rating": 1512
+          },
+          {
+            "contestId": 1004,
+            "name": "Sample Round 4 (Div. 2)",
+            "date": "2026-09-05",
+            "rating": 1480
+          }
+        ]
+      }
+    },
+    "codechef": {
+      "username": "sample-user",
+      "fetchedAt": "2026-12-01T19:00:00Z",
+      "stale": true,
+      "data": {
+        "rating": 1650,
+        "highestRating": 1702,
+        "stars": 3,
+        "globalRank": 12345,
+        "countryRank": 9876,
+        "contests": 3,
+        "problemsSolved": 150,
+        "history": [
+          {
+            "code": "SAMPLE01",
+            "name": "Sample Starters 1",
+            "date": "2026-02-04",
+            "rating": 1500
+          },
+          {
+            "code": "SAMPLE02",
+            "name": "Sample Starters 2",
+            "date": "2026-05-13",
+            "rating": 1702
+          },
+          {
+            "code": "SAMPLE03",
+            "name": "Sample Starters 3",
+            "date": "2026-08-19",
+            "rating": 1650
+          }
+        ]
+      }
+    }
+  }
+}
