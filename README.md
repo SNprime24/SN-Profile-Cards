@@ -4,7 +4,23 @@ Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub
 
 The fetchers get the data from GitHub, LeetCode, Codeforces and CodeChef, and write `stats.json`. The renderer reads `stats.json` and makes the SVG cards. It makes no network calls. [`docs/stats-schema.md`](docs/stats-schema.md) describes `stats.json`.
 
-> **Status:** in development. The fetchers, the cards and the workflow are not ready yet.
+> **Status:** in development. The Codeforces card is ready. The other cards and the workflow are not ready yet.
+
+## Cards
+
+### Codeforces
+
+The rating history is a mountain. The flag is on the highest rating, and the climber is at the rating now. The dashed line is the next rank, and each tree is the number of problems solved at one difficulty. Each of the 11 ranks, from Newbie to tourist, has its own scene.
+
+| File | Size |
+|---|---|
+| `codeforces.svg` | 414 × 596, for half of the README width |
+| `codeforces-full.svg` | 840 × 520, for the full README width |
+
+<p align="center"><img src="docs/cards/codeforces.svg" width="414" alt="Sample Codeforces card, half width"></p>
+<p align="center"><img src="docs/cards/codeforces-full.svg" width="840" alt="Sample Codeforces card, full width"></p>
+
+The player in these cards is invented. The motion uses only CSS, and it stops for a viewer who asks for less motion.
 
 ## Development
 
@@ -15,9 +31,10 @@ npm test        # run the tests (no network calls)
 npm run lint    # check the syntax and the format of the files
 npm run fetch -- --config profile-config.json --out out/stats.json
 npm run render -- --stats fixtures/sample-stats.json --out out/cards
+npm run samples # make the cards in docs/cards again, after a design change
 ```
 
-`out/` is not committed.
+`out/` is not committed. A test compares `docs/cards/` with the renderer, so run `npm run samples` after each design change. Look at the new cards before you commit them.
 
 ## Layout
 
@@ -26,9 +43,11 @@ src/fetch.js        Gets the data of each platform and writes stats.json
 src/render.js       Makes the SVG cards from stats.json
 src/schema.js       The stats.json schema and its check
 src/fetchers/       One fetcher for each platform
-src/cards/          One file for each card
+src/cards/          One folder for each card
+src/svg.js          Shared helpers to write SVG
 src/themes/         The colour themes of the cards
 fixtures/           Sample data, not real data
+docs/cards/         Sample cards, made from fixtures/
 test/               Tests, run with node:test
 scripts/lint.js     The lint check
 ```

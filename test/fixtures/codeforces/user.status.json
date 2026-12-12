@@ -1,0 +1,186 @@
+{
+  "status": "OK",
+  "result": [
+    {
+      "id": 900100,
+      "creationTimeSeconds": 1749340000,
+      "problem": {
+        "type": "PROGRAMMING",
+        "tags": [],
+        "problemsetName": "acmsguru",
+        "index": "100",
+        "name": "A+B"
+      },
+      "author": {
+        "members": [
+          {
+            "handle": "sample-user"
+          }
+        ],
+        "participantType": "CONTESTANT"
+      },
+      "programmingLanguage": "C++20 (GCC 13-64)",
+      "verdict": "OK"
+    },
+    {
+      "id": 900099,
+      "contestId": 104000,
+      "creationTimeSeconds": 1749340000,
+      "problem": {
+        "type": "PROGRAMMING",
+        "tags": [],
+        "contestId": 104000,
+        "index": "A",
+        "name": "Sample Gym Problem"
+      },
+      "author": {
+        "members": [
+          {
+            "handle": "sample-user"
+          }
+        ],
+        "participantType": "CONTESTANT"
+      },
+      "programmingLanguage": "C++20 (GCC 13-64)",
+      "verdict": "OK"
+    },
+    {
+      "id": 900098,
+      "contestId": 2103,
+      "creationTimeSeconds": 1749340000,
+      "problem": {
+        "type": "PROGRAMMING",
+        "tags": [],
+        "contestId": 2103,
+        "index": "C",
+        "name": "Sample Tree",
+        "rating": 1500
+      },
+      "author": {
+        "members": [
+          {
+            "handle": "sample-user"
+          }
+        ],
+        "participantType": "CONTESTANT"
+      },
+      "programmingLanguage": "C++20 (GCC 13-64)",
+      "verdict": "WRONG_ANSWER"
+    },
+    {
+      "id": 900097,
+      "contestId": 2102,
+      "creationTimeSeconds": 1749340000,
+      "problem": {
+        "type": "PROGRAMMING",
+        "tags": [],
+        "contestId": 2102,
+        "index": "A",
+        "name": "Sample Pairs",
+        "rating": 800
+      },
+      "author": {
+        "members": [
+          {
+            "handle": "sample-user"
+          }
+        ],
+        "participantType": "CONTESTANT"
+      },
+      "programmingLanguage": "C++20 (GCC 13-64)",
+      "verdict": "OK"
+    },
+    {
+      "id": 900096,
+      "contestId": 2101,
+      "creationTimeSeconds": 1749340000,
+      "problem": {
+        "type": "PROGRAMMING",
+        "tags": [],
+        "contestId": 2101,
+        "index": "B",
+        "name": "Sample Path",
+        "rating": 1200
+      },
+      "author": {
+        "members": [
+          {
+            "handle": "sample-user"
+          }
+        ],
+        "participantType": "CONTESTANT"
+      },
+      "programmingLanguage": "C++20 (GCC 13-64)",
+      "verdict": "OK"
+    },
+    {
+      "id": 900095,
+      "contestId": 2101,
+      "creationTimeSeconds": 1749340000,
+      "problem": {
+        "type": "PROGRAMMING",
+        "tags": [],
+        "contestId": 2101,
+        "index": "B",
+        "name": "Sample Path",
+        "rating": 1200
+      },
+      "author": {
+        "members": [
+          {
+            "handle": "sample-user"
+          }
+        ],
+        "participantType": "CONTESTANT"
+      },
+      "programmingLanguage": "C++20 (GCC 13-64)",
+      "verdict": "TIME_LIMIT_EXCEEDED"
+    },
+    {
+      "id": 900094,
+      "contestId": 2101,
+      "creationTimeSeconds": 1749340000,
+      "problem": {
+        "type": "PROGRAMMING",
+        "tags": [],
+        "contestId": 2101,
+        "index": "A",
+        "name": "Sample Sum",
+        "rating": 800
+      },
+      "author": {
+        "members": [
+          {
+            "handle": "sample-user"
+          }
+        ],
+        "participantType": "CONTESTANT"
+      },
+      "programmingLanguage": "C++20 (GCC 13-64)",
+      "verdict": "OK"
+    },
+    {
+      "id": 900093,
+      "contestId": 2101,
+      "creationTimeSeconds": 1749340000,
+      "problem": {
+        "type": "PROGRAMMING",
+        "tags": [],
+        "contestId": 2101,
+        "index": "A",
+        "name": "Sample Sum",
+        "rating": 800
+      },
+      "author": {
+        "members": [
+          {
+            "handle": "sample-user"
+          }
+        ],
+        "participantType": "CONTESTANT"
+      },
+      "programmingLanguage": "C++20 (GCC 13-64)",
+      "verdict": "OK"
+    }
+  ]
+}

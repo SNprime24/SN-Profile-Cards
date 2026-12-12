@@ -12,6 +12,7 @@
     "test": "node --test \"test/**/*.test.js\"",
     "lint": "node scripts/lint.js",
     "fetch": "node src/fetch.js",
-    "render": "node src/render.js"
+    "render": "node src/render.js",
+    "samples": "node src/render.js --stats fixtures/sample-stats.json --out docs/cards"
   }
 }

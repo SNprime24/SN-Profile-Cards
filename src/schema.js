@@ -9,6 +9,8 @@ const arr = (items) => ({ type: 'array', items });
 const str = { type: 'string' };
 const int = { type: 'integer', min: 0 };
 const num = { type: 'number', min: 0 };
+// A Codeforces rating can be less than 0.
+const rating = { type: 'integer' };
 const date = { type: 'date' };
 const datetime = { type: 'datetime' };
 
@@ -51,12 +53,13 @@ const DATA = {
     })),
   }),
   codeforces: obj({
-    rating: nullable(int),
-    maxRating: nullable(int),
+    rating: nullable(rating),
+    maxRating: nullable(rating),
     rank: nullable(str),
     maxRank: nullable(str),
     contests: int,
-    history: arr(obj({ contestId: int, name: str, date, rating: int })),
+    history: arr(obj({ contestId: int, name: str, date, rating, place: int })),
+    solved: obj({ total: int, byDifficulty: arr(obj({ difficulty: int, count: int })) }),
   }),
   codechef: obj({
     rating: nullable(int),

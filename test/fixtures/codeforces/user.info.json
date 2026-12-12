@@ -1,0 +1,16 @@
+{
+  "status": "OK",
+  "result": [
+    {
+      "handle": "sample-user",
+      "rating": 1250,
+      "maxRating": 1310,
+      "rank": "pupil",
+      "maxRank": "pupil",
+      "contribution": 0,
+      "friendOfCount": 3,
+      "registrationTimeSeconds": 1735689600,
+      "lastOnlineTimeSeconds": 1765400000
+    }
+  ]
+}

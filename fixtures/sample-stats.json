@@ -178,33 +178,324 @@
         "maxRating": 1512,
         "rank": "specialist",
         "maxRank": "specialist",
-        "contests": 4,
+        "contests": 38,
         "history": [
           {
+            "contestId": 1000,
+            "name": "Sample Round 1",
+            "date": "2022-09-10",
+            "rating": 490,
+            "place": 3325
+          },
+          {
             "contestId": 1001,
-            "name": "Sample Round 1 (Div. 2)",
-            "date": "2026-01-10",
-            "rating": 1200
+            "name": "Sample Round 2",
+            "date": "2022-10-22",
+            "rating": 597,
+            "place": 6499
           },
           {
             "contestId": 1002,
-            "name": "Sample Round 2 (Div. 2)",
-            "date": "2026-03-14",
-            "rating": 1350
+            "name": "Sample Round 3",
+            "date": "2022-12-02",
+            "rating": 650,
+            "place": 3941
           },
           {
             "contestId": 1003,
-            "name": "Sample Round 3 (Div. 2)",
-            "date": "2026-06-20",
-            "rating": 1512
+            "name": "Sample Round 4",
+            "date": "2023-01-13",
+            "rating": 780,
+            "place": 1443
           },
           {
             "contestId": 1004,
-            "name": "Sample Round 4 (Div. 2)",
-            "date": "2026-09-05",
-            "rating": 1480
+            "name": "Sample Round 5",
+            "date": "2023-02-23",
+            "rating": 797,
+            "place": 6238
+          },
+          {
+            "contestId": 1005,
+            "name": "Sample Round 6",
+            "date": "2023-04-06",
+            "rating": 843,
+            "place": 2693
+          },
+          {
+            "contestId": 1006,
+            "name": "Sample Round 7",
+            "date": "2023-05-18",
+            "rating": 927,
+            "place": 5070
+          },
+          {
+            "contestId": 1007,
+            "name": "Sample Round 8",
+            "date": "2023-06-28",
+            "rating": 950,
+            "place": 3881
+          },
+          {
+            "contestId": 1008,
+            "name": "Sample Round 9",
+            "date": "2023-08-09",
+            "rating": 997,
+            "place": 2336
+          },
+          {
+            "contestId": 1009,
+            "name": "Sample Round 10",
+            "date": "2023-09-20",
+            "rating": 1060,
+            "place": 6284
+          },
+          {
+            "contestId": 1010,
+            "name": "Sample Round 11",
+            "date": "2023-10-31",
+            "rating": 1109,
+            "place": 4230
+          },
+          {
+            "contestId": 1011,
+            "name": "Sample Round 12",
+            "date": "2023-12-12",
+            "rating": 1192,
+            "place": 1157
+          },
+          {
+            "contestId": 1012,
+            "name": "Sample Round 13",
+            "date": "2024-01-22",
+            "rating": 1198,
+            "place": 3394
+          },
+          {
+            "contestId": 1013,
+            "name": "Sample Round 14",
+            "date": "2024-03-04",
+            "rating": 1233,
+            "place": 5939
+          },
+          {
+            "contestId": 1014,
+            "name": "Sample Round 15",
+            "date": "2024-04-15",
+            "rating": 1232,
+            "place": 1015
+          },
+          {
+            "contestId": 1015,
+            "name": "Sample Round 16",
+            "date": "2024-05-26",
+            "rating": 1238,
+            "place": 2287
+          },
+          {
+            "contestId": 1016,
+            "name": "Sample Round 17",
+            "date": "2024-07-07",
+            "rating": 1239,
+            "place": 5823
+          },
+          {
+            "contestId": 1017,
+            "name": "Sample Round 18",
+            "date": "2024-08-18",
+            "rating": 1258,
+            "place": 4978
+          },
+          {
+            "contestId": 1018,
+            "name": "Sample Round 19",
+            "date": "2024-09-28",
+            "rating": 1261,
+            "place": 1031
+          },
+          {
+            "contestId": 1019,
+            "name": "Sample Round 20",
+            "date": "2024-11-09",
+            "rating": 1286,
+            "place": 6547
+          },
+          {
+            "contestId": 1020,
+            "name": "Sample Round 21",
+            "date": "2024-12-20",
+            "rating": 1282,
+            "place": 2970
+          },
+          {
+            "contestId": 1021,
+            "name": "Sample Round 22",
+            "date": "2025-01-31",
+            "rating": 1313,
+            "place": 4815
+          },
+          {
+            "contestId": 1022,
+            "name": "Sample Round 23",
+            "date": "2025-03-14",
+            "rating": 1309,
+            "place": 4631
+          },
+          {
+            "contestId": 1023,
+            "name": "Sample Round 24",
+            "date": "2025-04-24",
+            "rating": 1373,
+            "place": 4604
+          },
+          {
+            "contestId": 1024,
+            "name": "Sample Round 25",
+            "date": "2025-06-05",
+            "rating": 1512,
+            "place": 940
+          },
+          {
+            "contestId": 1025,
+            "name": "Sample Round 26",
+            "date": "2025-07-17",
+            "rating": 1438,
+            "place": 6185
+          },
+          {
+            "contestId": 1026,
+            "name": "Sample Round 27",
+            "date": "2025-08-27",
+            "rating": 1402,
+            "place": 2618
+          },
+          {
+            "contestId": 1027,
+            "name": "Sample Round 28",
+            "date": "2025-10-08",
+            "rating": 1382,
+            "place": 2890
+          },
+          {
+            "contestId": 1028,
+            "name": "Sample Round 29",
+            "date": "2025-11-18",
+            "rating": 1383,
+            "place": 2531
+          },
+          {
+            "contestId": 1029,
+            "name": "Sample Round 30",
+            "date": "2025-12-30",
+            "rating": 1381,
+            "place": 2461
+          },
+          {
+            "contestId": 1030,
+            "name": "Sample Round 31",
+            "date": "2026-02-10",
+            "rating": 1388,
+            "place": 3089
+          },
+          {
+            "contestId": 1031,
+            "name": "Sample Round 32",
+            "date": "2026-03-23",
+            "rating": 1418,
+            "place": 3889
+          },
+          {
+            "contestId": 1032,
+            "name": "Sample Round 33",
+            "date": "2026-05-04",
+            "rating": 1471,
+            "place": 4487
+          },
+          {
+            "contestId": 1033,
+            "name": "Sample Round 34",
+            "date": "2026-06-15",
+            "rating": 1471,
+            "place": 6023
+          },
+          {
+            "contestId": 1034,
+            "name": "Sample Round 35",
+            "date": "2026-07-26",
+            "rating": 1485,
+            "place": 2293
+          },
+          {
+            "contestId": 1035,
+            "name": "Sample Round 36",
+            "date": "2026-09-06",
+            "rating": 1506,
+            "place": 2339
+          },
+          {
+            "contestId": 1036,
+            "name": "Sample Round 37",
+            "date": "2026-10-17",
+            "rating": 1506,
+            "place": 1095
+          },
+          {
+            "contestId": 1037,
+            "name": "Sample Round 38",
+            "date": "2026-11-28",
+            "rating": 1480,
+            "place": 6485
           }
-        ]
+        ],
+        "solved": {
+          "total": 210,
+          "byDifficulty": [
+            {
+              "difficulty": 800,
+              "count": 30
+            },
+            {
+              "difficulty": 900,
+              "count": 21
+            },
+            {
+              "difficulty": 1000,
+              "count": 25
+            },
+            {
+              "difficulty": 1100,
+              "count": 27
+            },
+            {
+              "difficulty": 1200,
+              "count": 27
+            },
+            {
+              "difficulty": 1300,
+              "count": 24
+            },
+            {
+              "difficulty": 1400,
+              "count": 20
+            },
+            {
+              "difficulty": 1500,
+              "count": 15
+            },
+            {
+              "difficulty": 1600,
+              "count": 10
+            },
+            {
+              "difficulty": 1700,
+              "count": 7
+            },
+            {
+              "difficulty": 1800,
+              "count": 4
+            }
+          ]
+        }
       }
     },
     "codechef": {
