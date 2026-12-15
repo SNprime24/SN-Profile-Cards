@@ -8,7 +8,7 @@ import { drawFacts } from '../utils/facts.js';
 import { drawRating, drawTitle, drawUnrated } from '../utils/header.js';
 import { cardHeight, HALF_WIDTH, isFullWidth } from '../utils/layout.js';
 import { createPlacer } from '../utils/placer.js';
-import { drawStars } from '../utils/sky.js';
+import { drawStars, SKY_ANIMATIONS } from '../utils/sky.js';
 import { bands, buildChart, drawBands, drawBulbs, drawGoal } from './chart.js';
 import { drawFireworks, drawLanterns, drawPoles, lanternSpots } from './festival.js';
 import { starsOf } from './stars.js';
@@ -21,7 +21,7 @@ const SKY = ['#070a1c', '#18204a', '#3a2f6a'];
 const ANIMATIONS = {
   lantern: '@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.lantern{animation:sway 2.6s ease-in-out infinite alternate}',
   bulb: '@keyframes glow{50%{opacity:.35}}.bulb{animation:glow 3s ease-in-out infinite}',
-  firework: '@keyframes burst{0%{transform:scale(.2);opacity:0}15%{opacity:1}60%,100%{transform:scale(1);opacity:0}}.firework{animation:burst 4.2s ease-out infinite}',
+  firework: SKY_ANIMATIONS.firework,
   walker: '@keyframes stroll{0%{transform:translate(-18px,0)}25%{transform:translate(-9px,-1px)}50%{transform:translate(0,0)}75%{transform:translate(9px,-1px)}100%{transform:translate(18px,0)}}.walker{animation:stroll 8s ease-in-out infinite alternate}',
 };
 

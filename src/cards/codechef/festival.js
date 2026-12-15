@@ -3,6 +3,7 @@
 import { MIDDLE, px, rect, seededRandom, text } from '../../svg.js';
 import { POLE_INSET, POLE_TOP, SKY_BOTTOM, STREET_Y } from './layout.js';
 import { STARS } from './stars.js';
+import { FIREWORK_COLORS, firework } from '../utils/sky.js';
 
 const LANTERNS = 7;
 const UNLIT = '#2a3160';
@@ -47,8 +48,6 @@ export function drawLanterns(ctx) {
 }
 
 // Fireworks in mixed colours, on every card. A higher star level adds more fireworks.
-const FIREWORK_COLORS = ['#ff5c72', '#ffc531', '#4cc26a', '#5fb8ff', '#c58bff', '#ff8f2e', '#7cf2d0', '#ff7ad9', '#fff3c4'];
-
 export function drawFireworks({ data, width, full, placer }) {
   // Each star level has its own layout of fireworks.
   const random = seededRandom(23 + data.stars * 7);
@@ -67,20 +66,4 @@ export function drawFireworks({ data, width, full, placer }) {
     placed++;
   }
   return fireworks;
-}
-
-// 3 shapes: rays, rings of sparks, and rays with a spark at each end.
-function firework(x, y, size, [main, second], shape, delay) {
-  const at = (count, radius) => Array.from({ length: count }, (_, k) => {
-    const angle = (k / count) * Math.PI * 2;
-    return [Math.cos(angle) * radius, Math.sin(angle) * radius];
-  });
-  const sparks = (count, radius, r, fill) => at(count, radius).map(([dx, dy]) => `<circle cx="${px(dx)}" cy="${px(dy)}" r="${r}" fill="${fill}"/>`).join('');
-  const rays = (count, length) => `<path d="${at(count, length).map(([dx, dy]) => `M${px(dx * 0.32)} ${px(dy * 0.32)}L${px(dx)} ${px(dy)}`).join('')}" stroke="${main}" stroke-width="2" stroke-linecap="round"/>`;
-  const shapes = [
-    () => rays(12, size),
-    () => sparks(14, size, 1.9, main) + sparks(8, size * 0.55, 1.6, second),
-    () => rays(10, size * 0.8) + sparks(10, size, 2.1, second),
-  ];
-  return `<g transform="translate(${px(x)} ${px(y)})"><g class="firework" style="animation-delay:${delay}s" opacity=".9">${shapes[shape]()}<circle r="2.4" fill="#fff6d8"/></g></g>`;
 }
