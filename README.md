@@ -4,7 +4,55 @@ Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub
 
 The fetchers get the data from GitHub, LeetCode, Codeforces and CodeChef, and write `stats.json`. The renderer reads `stats.json` and makes the SVG cards. It makes no network calls. [`docs/stats-schema.md`](docs/stats-schema.md) describes `stats.json`.
 
-> **Status:** in development. The Codeforces, CodeChef, LeetCode and GitHub cards are ready. The workflow is not ready yet.
+> **Status:** `v1`. The Codeforces, CodeChef, LeetCode and GitHub cards are ready. The [SNprime24 profile](https://github.com/SNprime24) uses them every day.
+
+## Use it in your profile
+
+Run the code from a workflow in your profile repo. The workflow checks out this repo at a release tag, fetches the stats, makes the cards and commits them. [`profile-cards.yml`](https://github.com/SNprime24/SNprime24/blob/main/.github/workflows/profile-cards.yml) in SNprime24/SNprime24 is the full example.
+
+1. Add `profile-config.json` to your profile repo, with your usernames. See `fixtures/sample-config.json`.
+2. Add a workflow with these steps:
+
+   ```yaml
+   on:
+     schedule:
+       - cron: '0 19 * * *'
+     workflow_dispatch: {}
+
+   permissions:
+     contents: write
+
+   jobs:
+     cards:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v7
+         - uses: actions/checkout@v7
+           with:
+             repository: SNprime24/SN-Profile-Cards
+             ref: v1
+             path: .profile-cards
+         - uses: actions/setup-node@v7
+           with:
+             node-version: 24
+         - run: node .profile-cards/src/fetch.js --config profile-config.json --out assets/data/stats.json
+           env:
+             GITHUB_TOKEN: ${{ github.token }}
+         - run: node .profile-cards/src/render.js --stats assets/data/stats.json --config profile-config.json --theme tokyonight --out assets/cards
+         - run: |
+             git add assets
+             git diff --staged --quiet && exit 0
+             git config user.name "github-actions[bot]"
+             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+             git commit -m "Update the profile cards"
+             git push
+   ```
+
+3. Show a card in your README: `<img src="assets/cards/codeforces.svg" width="414">`.
+
+The tag `v1` moves to each `v1.x.y` release. To pin one release, use the full tag, for example `v1.0.0`.
+
+This short example commits each day, because `stats.json` gets new times on each run. The SNprime24 workflow has one more step: it keeps the old `stats.json` when only the times changed.
 
 ## Cards
 

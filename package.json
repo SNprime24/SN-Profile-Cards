@@ -1,6 +1,6 @@
 {
   "name": "sn-profile-cards",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub Action.",
   "private": true,
   "type": "module",
