@@ -130,7 +130,7 @@ src/schema.js       The stats.json schema and its check
 src/fetchers/       One fetcher for each platform
 src/cards/          One folder for each platform
 src/cards/github/   One folder for each GitHub card: Overall (the city), Languages and Repo
-src/cards/leetcode/ One folder for each LeetCode card: Problems (the bonsai) and Contest (the bamboo), and the shared garden.js
+src/cards/leetcode/ One folder for each LeetCode card: Problems (the bonsai) and Contest (the bamboo), and shared/ for both
 src/cards/utils/    Shared parts of the cards: the frame, header, badge, facts panel, sky and label placer
 src/svg.js          Shared helpers to write SVG
 src/themes/         The colour themes of the cards

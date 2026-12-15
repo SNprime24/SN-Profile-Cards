@@ -2,7 +2,7 @@
 
 import { BOLD, formatNumber, halo, px, rect, text } from '../../../svg.js';
 import { PANEL_Y } from '../../utils/layout.js';
-import { DIFFICULTY_COLORS, GROUND, HILL_HALO, SKY_HALO } from '../garden.js';
+import { DIFFICULTY_COLORS, GROUND, HILL_HALO, SKY_HALO } from '../shared/index.js';
 
 // The grove shows the last contests only, so that the stalks are not too thin.
 export const SHOWN = 40;

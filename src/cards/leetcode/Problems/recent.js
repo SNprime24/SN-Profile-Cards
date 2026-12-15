@@ -1,7 +1,7 @@
 // The recently solved list of the full-width problems card.
 
 import { formatDate, halo, MIDDLE, rect, text } from '../../../svg.js';
-import { DIFFICULTY_COLORS, SKY_HALO } from '../garden.js';
+import { DIFFICULTY_COLORS, SKY_HALO } from '../shared/index.js';
 
 // The list shows this number of problems.
 const RECENT = 5;

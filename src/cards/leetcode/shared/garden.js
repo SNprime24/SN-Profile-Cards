@@ -1,10 +1,10 @@
 // The parts that both LeetCode cards share: a garden at night with the moon, far hills and fireflies.
-// The problems card is in Problems/, and the contest card is in Contest/.
+// The problems card is in ../Problems/, and the contest card is in ../Contest/.
 
-import { formatNumber, halo, px, rect, seededRandom, text } from '../../svg.js';
-import { verticalGradient } from '../utils/card.js';
-import { cardHeight, isFullWidth } from '../utils/layout.js';
-import { createPlacer } from '../utils/placer.js';
+import { formatNumber, halo, px, rect, seededRandom, text } from '../../../svg.js';
+import { verticalGradient } from '../../utils/card.js';
+import { cardHeight, isFullWidth } from '../../utils/layout.js';
+import { createPlacer } from '../../utils/placer.js';
 
 // The LeetCode colours of the difficulties.
 export const DIFFICULTY_COLORS = { Easy: '#00b8a3', Medium: '#ffc01e', Hard: '#ef4743' };

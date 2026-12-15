@@ -7,7 +7,7 @@ import { drawFacts } from '../../utils/facts.js';
 import { drawRating, drawTitle, drawUnrated } from '../../utils/header.js';
 import { HALF_WIDTH } from '../../utils/layout.js';
 import { drawStars } from '../../utils/sky.js';
-import { ANIMATIONS, createContext, DIFFICULTY_COLORS, drawFireflies, drawHills, drawMoon, drawSky, drawUnit, NONE, skyDefs } from '../garden.js';
+import { ANIMATIONS, createContext, DIFFICULTY_COLORS, drawFireflies, drawHills, drawMoon, drawSky, drawUnit, NONE, skyDefs } from '../shared/index.js';
 import { drawFarBamboo, drawGrove, drawMoss, SHOWN } from './bamboo.js';
 
 export { SHOWN };

@@ -2,7 +2,7 @@
 // and the share of each leaf colour is the share of each difficulty.
 
 import { px, rect } from '../../../svg.js';
-import { DIFFICULTY_COLORS, GROUND } from '../garden.js';
+import { DIFFICULTY_COLORS, GROUND } from '../shared/index.js';
 
 // The foot of the trunk, on the soil of the pot.
 export const BASE = 360;
