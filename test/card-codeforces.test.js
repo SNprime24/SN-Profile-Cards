@@ -18,8 +18,8 @@ const contest = (rating, place = 100, date = '2026-01-10') => ({ contestId: 1, n
 
 test('the cards in docs/cards are up to date', () => {
   const files = renderCards(JSON.parse(read('../fixtures/sample-stats.json')), theme);
-  const names = Object.keys(files).filter((name) => name.startsWith('codeforces'));
-  assert.deepEqual(names, ['codeforces.svg', 'codeforces-full.svg']);
+  const names = Object.keys(files);
+  assert.deepEqual(names, ['codeforces.svg', 'codeforces-full.svg', 'codechef.svg', 'codechef-full.svg']);
   for (const name of names) {
     assert.ok(files[name] === read(`../docs/cards/${name}`), `${name} changed. Look at the new card, then run: npm run samples`);
   }

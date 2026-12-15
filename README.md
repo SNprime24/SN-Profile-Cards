@@ -4,7 +4,7 @@ Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub
 
 The fetchers get the data from GitHub, LeetCode, Codeforces and CodeChef, and write `stats.json`. The renderer reads `stats.json` and makes the SVG cards. It makes no network calls. [`docs/stats-schema.md`](docs/stats-schema.md) describes `stats.json`.
 
-> **Status:** in development. The Codeforces card is ready. The other cards and the workflow are not ready yet.
+> **Status:** in development. The Codeforces and CodeChef cards are ready. The other cards and the workflow are not ready yet.
 
 ## Cards
 
@@ -21,6 +21,22 @@ The rating history is a mountain. The flag is on the highest rating, and the cli
 <p align="center"><img src="docs/cards/codeforces-full.svg" width="840" alt="Sample Codeforces card, full width"></p>
 
 The player in these cards is invented. The motion uses only CSS, and it stops for a viewer who asks for less motion. The [rank gallery](docs/gallery/codeforces.md) shows the card at each rank.
+
+### CodeChef
+
+A lantern festival at night. One lantern is lit for each star, in the colour of that star. The rating history is a string of bulbs over the star bands, and the bands from 1 to 5 stars always show. The dashed line is the next star. Fireworks fill the sky, with more for each star, and a crowd walks between food stalls. A stall is always lower than the bulbs above it.
+
+CodeChef has no official API, so the fetcher reads the public profile page. When the page changes, the fetcher stops with an error. It does not return wrong values.
+
+| File | Size |
+|---|---|
+| `codechef.svg` | 414 × 596, for half of the README width |
+| `codechef-full.svg` | 840 × 520, for the full README width |
+
+<p align="center"><img src="docs/cards/codechef.svg" width="414" alt="Sample CodeChef card, half width"></p>
+<p align="center"><img src="docs/cards/codechef-full.svg" width="840" alt="Sample CodeChef card, full width"></p>
+
+The player in these cards is invented.
 
 ## Development
 
