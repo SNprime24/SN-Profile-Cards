@@ -20,7 +20,7 @@ The rating history is a mountain. The flag is on the highest rating, and the cli
 <p align="center"><img src="docs/cards/codeforces.svg" width="414" alt="Sample Codeforces card, half width"></p>
 <p align="center"><img src="docs/cards/codeforces-full.svg" width="840" alt="Sample Codeforces card, full width"></p>
 
-The player in these cards is invented. The motion uses only CSS, and it stops for a viewer who asks for less motion.
+The player in these cards is invented. The motion uses only CSS, and it stops for a viewer who asks for less motion. The [rank gallery](docs/gallery/codeforces.md) shows the card at each rank.
 
 ## Development
 
@@ -31,10 +31,10 @@ npm test        # run the tests (no network calls)
 npm run lint    # check the syntax and the format of the files
 npm run fetch -- --config profile-config.json --out out/stats.json
 npm run render -- --stats fixtures/sample-stats.json --out out/cards
-npm run samples # make the cards in docs/cards again, after a design change
+npm run samples # make the cards in docs/cards and docs/gallery again, after a design change
 ```
 
-`out/` is not committed. A test compares `docs/cards/` with the renderer, so run `npm run samples` after each design change. Look at the new cards before you commit them.
+`out/` is not committed. A test compares `docs/cards/` and `docs/gallery/` with the renderer, so run `npm run samples` after each design change. Look at the new cards before you commit them.
 
 ## Layout
 
@@ -46,8 +46,10 @@ src/fetchers/       One fetcher for each platform
 src/cards/          One folder for each card
 src/svg.js          Shared helpers to write SVG
 src/themes/         The colour themes of the cards
-fixtures/           Sample data, not real data
+fixtures/           Sample data and sample players, not real data
 docs/cards/         Sample cards, made from fixtures/
+docs/gallery/       The cards at each rank, made from fixtures/
 test/               Tests, run with node:test
 scripts/lint.js     The lint check
+scripts/gallery.js  Makes docs/gallery/
 ```

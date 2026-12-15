@@ -7,8 +7,9 @@ import { createPlacer } from '../src/cards/codeforces/placer.js';
 import { rankOf, RANKS } from '../src/cards/codeforces/ranks.js';
 import { summarize } from '../src/cards/codeforces/summary.js';
 import { renderCards } from '../src/render.js';
+import { buildGallery } from '../scripts/gallery.js';
 import theme from '../src/themes/tokyonight.js';
-import { player, SAMPLE_PLAYERS } from './helpers/sample-player.js';
+import { player, SAMPLE_PLAYERS } from '../fixtures/codeforces-players.js';
 import { svgProblems } from './helpers/svg-problems.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -21,6 +22,14 @@ test('the cards in docs/cards are up to date', () => {
   assert.deepEqual(names, ['codeforces.svg', 'codeforces-full.svg']);
   for (const name of names) {
     assert.ok(files[name] === read(`../docs/cards/${name}`), `${name} changed. Look at the new card, then run: npm run samples`);
+  }
+});
+
+test('the gallery in docs/gallery is up to date', () => {
+  const files = Object.entries(buildGallery());
+  assert.equal(files.length, RANKS.length + 1);
+  for (const [path, content] of files) {
+    assert.ok(content === read(`../${path}`), `${path} changed. Look at the new gallery, then run: npm run samples`);
   }
 });
 
