@@ -4,7 +4,7 @@ Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub
 
 The fetchers get the data from GitHub, LeetCode, Codeforces and CodeChef, and write `stats.json`. The renderer reads `stats.json` and makes the SVG cards. It makes no network calls. [`docs/stats-schema.md`](docs/stats-schema.md) describes `stats.json`.
 
-> **Status:** in development. The Codeforces and CodeChef cards are ready. The other cards and the workflow are not ready yet.
+> **Status:** in development. The Codeforces, CodeChef and GitHub cards are ready. The LeetCode cards and the workflow are not ready yet.
 
 ## Cards
 
@@ -37,6 +37,29 @@ CodeChef has no official API, so the fetcher reads the public profile page. When
 <p align="center"><img src="docs/cards/codechef-full.svg" width="840" alt="Sample CodeChef card, full width"></p>
 
 The player in these cards is invented.
+
+### GitHub
+
+A city at night. Each building is one week of the last year, and its height shows the contributions in that week. Each window is one day, and a brighter window is a busier day. The flag is on the busiest week, and the moon shows the current streak. The Taj Mahal and India Gate stand behind the city, and kites, fireworks and shooting stars fill the sky.
+
+The languages card is a metro line. Each coloured section is the share of one language. The card leaves out Jupyter notebooks, because a notebook file also holds its output. Each repo card is a small shop with the name, the description, the main language and the stars of one repo.
+
+The fetcher uses the GitHub GraphQL API. It needs a token in `GITHUB_TOKEN`.
+
+| File | Size |
+|---|---|
+| `github.svg` | 414 × 596, for half of the README width |
+| `github-full.svg` | 840 × 520, for the full README width |
+| `github-languages.svg` | 414 × 236, with the 4 largest languages |
+| `github-languages-full.svg` | 840 × 236, with the 6 largest languages |
+| `github-repo-1.svg` to `github-repo-6.svg` | 414 × 206, one for each top repo by stars |
+
+<p align="center"><img src="docs/cards/github.svg" width="414" alt="Sample GitHub city card, half width"></p>
+<p align="center"><img src="docs/cards/github-full.svg" width="840" alt="Sample GitHub city card, full width"></p>
+<p align="center"><img src="docs/cards/github-languages-full.svg" width="840" alt="Sample GitHub languages card, full width"></p>
+<p align="center"><img src="docs/cards/github-repo-1.svg" width="414" alt="Sample GitHub repo card"> <img src="docs/cards/github-repo-2.svg" width="414" alt="Sample GitHub repo card"></p>
+
+The user in these cards is invented. A user with fewer than 6 repos gets fewer repo cards.
 
 ## Development
 

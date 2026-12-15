@@ -8,14 +8,15 @@ import { parseArgs } from 'node:util';
 import { CARDS } from './cards/index.js';
 import { validateStats } from './schema.js';
 
-// Returns { '<card name>.svg': svg } for each card whose platform is in stats.
+// Returns { '<card name>.svg': svg } for each card whose platform is in stats. A card can return null to make no file.
 export function renderCards(stats, theme, { cards = CARDS } = {}) {
   const errors = validateStats(stats);
   if (errors.length > 0) throw new Error(`stats.json is not valid:\n${errors.join('\n')}`);
   const files = {};
   for (const card of cards) {
     const entry = stats.platforms[card.platform];
-    if (entry) files[`${card.name}.svg`] = card.render(entry, theme);
+    const svg = entry ? card.render(entry, theme) : null;
+    if (svg) files[`${card.name}.svg`] = svg;
   }
   return files;
 }

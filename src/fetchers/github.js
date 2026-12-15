@@ -5,7 +5,8 @@ import { request, sleep, TemporaryError, withRetry } from './http.js';
 
 const API = 'https://api.github.com/graphql';
 const TOP_REPOS = 6;
-const TOP_LANGUAGES = 6;
+// The cards can leave out some languages, so the fetcher keeps more than a card shows.
+const TOP_LANGUAGES = 10;
 
 const REPOS = `repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: { field: STARGAZERS, direction: DESC }) {
   totalCount

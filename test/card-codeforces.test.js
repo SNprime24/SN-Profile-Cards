@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { renderCodeforces } from '../src/cards/codeforces/index.js';
@@ -20,7 +20,8 @@ const contest = (rating, place = 100, date = '2026-01-10') => ({ contestId: 1, n
 test('the cards in docs/cards are up to date', () => {
   const files = renderCards(JSON.parse(read('../fixtures/sample-stats.json')), theme);
   const names = Object.keys(files);
-  assert.deepEqual(names, ['codeforces.svg', 'codeforces-full.svg', 'codechef.svg', 'codechef-full.svg']);
+  // Each card has a file in docs/cards, and each file there is a card.
+  assert.deepEqual([...names].sort(), readdirSync(new URL('../docs/cards', import.meta.url)).sort(), 'Run: npm run samples');
   for (const name of names) {
     assert.ok(files[name] === read(`../docs/cards/${name}`), `${name} changed. Look at the new card, then run: npm run samples`);
   }
