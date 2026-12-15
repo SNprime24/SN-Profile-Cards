@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { CARDS } from './cards/index.js';
+import { markStale } from './cards/utils/card.js';
 import { cardSettings } from './config.js';
 import { validateStats } from './schema.js';
 
@@ -18,7 +19,7 @@ export function renderCards(stats, theme, { cards = CARDS, settings = cardSettin
   for (const card of cards) {
     const entry = stats.platforms[card.platform];
     const svg = entry ? card.render(entry, theme, settings) : null;
-    if (svg) files[`${card.name}.svg`] = svg;
+    if (svg) files[`${card.name}.svg`] = entry.stale ? markStale(svg, entry.fetchedAt, theme) : svg;
   }
   return files;
 }
