@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { FULL_WIDTH, HALF_WIDTH, renderCodeforces } from '../src/cards/codeforces/index.js';
-import { createPlacer } from '../src/cards/codeforces/placer.js';
+import { renderCodeforces } from '../src/cards/codeforces/index.js';
+import { FULL_WIDTH, HALF_WIDTH } from '../src/cards/utils/layout.js';
+import { createPlacer } from '../src/cards/utils/placer.js';
 import { rankOf, RANKS } from '../src/cards/codeforces/ranks.js';
 import { summarize } from '../src/cards/codeforces/summary.js';
 import { renderCards } from '../src/render.js';

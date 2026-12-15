@@ -1,5 +1,6 @@
 import { renderCodechef } from './codechef/index.js';
-import { FULL_WIDTH, HALF_WIDTH, renderCodeforces } from './codeforces/index.js';
+import { renderCodeforces } from './codeforces/index.js';
+import { FULL_WIDTH, HALF_WIDTH } from './utils/layout.js';
 
 // One entry for each card: { name, platform, render(entry, theme) => svg string }.
 // `entry` is stats.platforms[platform]. Issues #5 and #6 add the other cards.

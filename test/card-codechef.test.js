@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import { SAMPLE_PLAYERS, UNRATED } from '../fixtures/codechef-players.js';
 import { renderCodechef, STARS, starsOf } from '../src/cards/codechef/index.js';
-import { FULL_WIDTH, HALF_WIDTH } from '../src/cards/codeforces/index.js';
+import { FULL_WIDTH, HALF_WIDTH } from '../src/cards/utils/layout.js';
 import { validateStats } from '../src/schema.js';
 import theme from '../src/themes/tokyonight.js';
 import { svgProblems } from './helpers/svg-problems.js';

@@ -1,5 +1,5 @@
-// The CSS animations, by class name. The drawing with no animation is also complete.
-const ANIMATIONS = {
+// The CSS animations of the Codeforces card, by class name.
+export const ANIMATIONS = {
   drift: '@keyframes drift{50%{transform:translateX(30px)}}.drift{animation:drift 11s ease-in-out infinite}',
   flag: '@keyframes wave{50%{transform:scaleX(.68)}}.flag{animation:wave 1.4s ease-in-out infinite}',
   ridge: '@keyframes draw{from{stroke-dashoffset:100}}.ridge{stroke-dasharray:100;animation:draw 3s ease-out backwards}',
@@ -13,9 +13,3 @@ const ANIMATIONS = {
   rays: '@keyframes turn{to{transform:rotate(20deg)}}.rays{animation:turn 14s linear infinite}',
   flame: '@keyframes flame{50%{transform:scaleY(.75)}}.flame{animation:flame .7s ease-in-out infinite}',
 };
-
-// Returns the CSS for the classes that `body` uses.
-export function stylesFor(body) {
-  const used = Object.entries(ANIMATIONS).filter(([name]) => body.includes(`class="${name}"`)).map(([, css]) => css);
-  return `@keyframes twinkle{50%{opacity:.15}}${used.join('')}@media(prefers-reduced-motion:reduce){*{animation:none!important}}`;
-}

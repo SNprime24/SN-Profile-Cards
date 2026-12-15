@@ -60,6 +60,7 @@ src/render.js       Makes the SVG cards from stats.json
 src/schema.js       The stats.json schema and its check
 src/fetchers/       One fetcher for each platform
 src/cards/          One folder for each card
+src/cards/utils/    Shared parts of the cards: the frame, header, badge, facts panel, sky and label placer
 src/svg.js          Shared helpers to write SVG
 src/themes/         The colour themes of the cards
 fixtures/           Sample data and sample players, not real data
