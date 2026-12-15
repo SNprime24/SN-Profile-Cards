@@ -119,6 +119,18 @@ npm run render -- --stats fixtures/sample-stats.json --config fixtures/sample-co
 npm run samples # make the cards in docs/cards and docs/gallery again, after a design change
 ```
 
+### When a platform fails
+
+The fetch runs the fetchers at the same time. When one platform fails, the run keeps the values of that platform from the last `stats.json`:
+
+- The entry gets `stale: true` and keeps its old `fetchedAt`.
+- The job log shows the error of each failed platform.
+- Each card of that platform shows "Last updated <date>" in a strip at the bottom.
+- A failed platform with no last values gets no card. The run does not fail for it.
+- The run fails only when all platforms fail.
+
+The run reads the last `stats.json` from `--out` before it writes the new file. To read it from a different file, add `--last <path>`. The run does not use last values of a different username.
+
 `out/` is not committed. A test compares `docs/cards/` and `docs/gallery/` with the renderer, so run `npm run samples` after each design change. Look at the new cards before you commit them.
 
 ## Layout

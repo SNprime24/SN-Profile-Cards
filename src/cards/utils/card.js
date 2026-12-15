@@ -1,6 +1,6 @@
 // The SVG frame of a card: the size, the rounded corners, the label for screen readers and the animations.
 
-import { escapeXml, FONT } from '../../svg.js';
+import { escapeXml, FONT, formatDate, MIDDLE, rect, text } from '../../svg.js';
 
 // `animations` maps a class name to its CSS. Only the animations that `body` uses go into the card.
 export function renderCard({ width, height, label, defs, body, animations }) {
@@ -13,6 +13,23 @@ export function renderCard({ width, height, label, defs, body, animations }) {
 function animationStyles(body, animations) {
   const used = Object.entries(animations).filter(([name]) => body.includes(`class="${name}"`)).map(([, css]) => css);
   return `@keyframes twinkle{50%{opacity:.15}}${used.join('')}@media(prefers-reduced-motion:reduce){*{animation:none!important}}`;
+}
+
+const STALE_HEIGHT = 26;
+
+// Adds a strip with "Last updated <date>" below a card with old values. The card gets taller,
+// so the strip covers no part of the drawing. `svg` is the output of renderCard.
+export function markStale(svg, fetchedAt, theme) {
+  const [, width, height] = svg.match(/^<svg [^>]*?width="(\d+)" height="(\d+)"/).map(Number);
+  const total = height + STALE_HEIGHT;
+  const label = `Last updated ${formatDate(fetchedAt.slice(0, 10), { withDay: true })}`;
+  const strip = `<g class="stale">${rect(0, height, width, STALE_HEIGHT, theme.panel)}${rect(0, height, width, 1, theme.divider)}` +
+    `${text(width / 2, height + 17, 12, theme.soft, label, MIDDLE)}</g>`;
+  return svg
+    .replace(`width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"`, `width="${width}" height="${total}" viewBox="0 0 ${width} ${total}"`)
+    .replace(/aria-label="([^"]*)"/, (_, value) => `aria-label="${value}. ${escapeXml(label)}"`)
+    .replace(`<clipPath id="card"><rect width="${width}" height="${height}"`, `<clipPath id="card"><rect width="${width}" height="${total}"`)
+    .replace(/<\/g><\/svg>\n$/, `${strip}</g></svg>\n`);
 }
 
 // A blur for glows. The area must be large enough for the blur of the largest shape.
