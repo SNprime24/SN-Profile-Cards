@@ -61,9 +61,9 @@ test('the recently solved list shows at full width only, with 5 problems at most
 
 test('a long title is cut, and an empty list says so', () => {
   const long = samplePlayer({ easy: 10, medium: 0, hard: 0, recent: [{ title: 'Longest Substring Without Repeating Characters', slug: 'x', difficulty: 'Medium', date: '2026-12-01T10:00:00Z' }] });
-  assert.match(problems(long, FULL_WIDTH), />Longest Substring Without Rep…</);
+  assert.match(problems(long, FULL_WIDTH), />Longest Substring Without Re…</);
   // Wide letters take more space, so the cut comes earlier.
-  assert.equal(fitTitle('Maximum Number of Non-overlapping Palindrome Substrings'), 'Maximum Number of Non-overla…');
+  assert.equal(fitTitle('Maximum Number of Non-overlapping Palindrome Substrings'), 'Maximum Number of Non-over…');
   assert.equal(fitTitle('Two Sum'), 'Two Sum');
   assert.match(problems(NEW_PLAYER, FULL_WIDTH), />No problems solved yet</);
 });

@@ -83,7 +83,7 @@ function drawRecent(theme, recent) {
 }
 
 // The space for a title between the difficulty tag and the day, in pixels.
-const TITLE_SPACE = 214;
+const TITLE_SPACE = 204;
 
 // An estimate of the width of a letter at 14 px, semibold. Wide capitals take more space than narrow letters.
 const letterWidth = (c) => (/[MWmw]/.test(c) ? 12 : /[A-Z]/.test(c) ? 9.5 : /[iljtfr.,'’ ()-]/.test(c) ? 4.5 : 7.6);
