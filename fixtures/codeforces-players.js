@@ -1,6 +1,6 @@
 // Makes invented Codeforces data: a player who climbs from `start` to `now`.
 
-import { seededRandom } from '../../src/svg.js';
+import { seededRandom } from '../src/svg.js';
 
 const DAY = 86_400_000;
 
