@@ -4,7 +4,7 @@ Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub
 
 The fetchers get the data from GitHub, LeetCode, Codeforces and CodeChef, and write `stats.json`. The renderer reads `stats.json` and makes the SVG cards. It makes no network calls. [`docs/stats-schema.md`](docs/stats-schema.md) describes `stats.json`.
 
-> **Status:** `v1`. The Codeforces, CodeChef, LeetCode and GitHub cards are ready. The [SNprime24 profile](https://github.com/SNprime24) uses them every day.
+> **Status:** `v0.1.0`. The Codeforces, CodeChef, LeetCode and GitHub cards are ready. The [SNprime24 profile](https://github.com/SNprime24) uses them every day.
 
 ## Use it in your profile
 
@@ -30,7 +30,7 @@ Run the code from a workflow in your profile repo. The workflow checks out this 
          - uses: actions/checkout@v7
            with:
              repository: SNprime24/SN-Profile-Cards
-             ref: v1
+             ref: v0.1.0
              path: .profile-cards
          - uses: actions/setup-node@v7
            with:
@@ -50,7 +50,7 @@ Run the code from a workflow in your profile repo. The workflow checks out this 
 
 3. Show a card in your README: `<img src="assets/cards/codeforces.svg" width="414">`.
 
-The tag `v1` moves to each `v1.x.y` release. To pin one release, use the full tag, for example `v1.0.0`.
+Use a release tag in `ref`, for example `v0.1.0`. Then a change on `main` cannot break your profile. The [releases](https://github.com/SNprime24/SN-Profile-Cards/releases) page lists the tags.
 
 This short example commits each day, because `stats.json` gets new times on each run. The SNprime24 workflow has one more step: it keeps the old `stats.json` when only the times changed.
 
