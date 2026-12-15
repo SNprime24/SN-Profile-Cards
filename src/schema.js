@@ -65,11 +65,12 @@ const DATA = {
     rating: nullable(int),
     highestRating: nullable(int),
     stars: int,
+    division: nullable(str),
     globalRank: nullable(int),
     countryRank: nullable(int),
     contests: int,
     problemsSolved: int,
-    history: arr(obj({ code: str, name: str, date, rating: int })),
+    history: arr(obj({ code: str, name: str, date, rating: int, place: int })),
   }),
 };
 

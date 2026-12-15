@@ -79,12 +79,13 @@ A **streak** is `{ length, start, end }`. `start` and `end` are dates, or `null`
 |---|---|---|
 | `rating` | integer \| null | The current rating. |
 | `highestRating` | integer \| null | The highest rating. |
-| `stars` | integer | Stars, 0 to 7. |
+| `stars` | integer | Stars, 0 to 7. 0 before the first rated contest. |
+| `division` | string \| null | The division, for example `Div 2`. |
 | `globalRank` | integer \| null | The global rank. |
 | `countryRank` | integer \| null | The country rank. |
 | `contests` | integer | Contests. |
 | `problemsSolved` | integer | Problems solved. |
-| `history` | list | `{ code, name, date, rating }`, the rating after each rated contest, oldest first. |
+| `history` | list | `{ code, name, date, rating, place }`, the rating and the place after each rated contest, oldest first. |
 
 ## Example
 
