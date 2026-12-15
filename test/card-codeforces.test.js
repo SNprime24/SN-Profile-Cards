@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { renderCodeforces } from '../src/cards/codeforces/index.js';
@@ -7,6 +7,7 @@ import { FULL_WIDTH, HALF_WIDTH } from '../src/cards/utils/layout.js';
 import { createPlacer } from '../src/cards/utils/placer.js';
 import { rankOf, RANKS } from '../src/cards/codeforces/ranks.js';
 import { summarize } from '../src/cards/codeforces/summary.js';
+import { cardSettings } from '../src/config.js';
 import { renderCards } from '../src/render.js';
 import { buildGallery } from '../scripts/gallery.js';
 import theme from '../src/themes/tokyonight.js';
@@ -18,9 +19,12 @@ const render = (data, width = HALF_WIDTH, username = 'sample-user') => renderCod
 const contest = (rating, place = 100, date = '2026-01-10') => ({ contestId: 1, name: 'Sample Round', date, rating, place });
 
 test('the cards in docs/cards are up to date', () => {
-  const files = renderCards(JSON.parse(read('../fixtures/sample-stats.json')), theme);
+  // npm run samples uses the same stats and config.
+  const settings = cardSettings(JSON.parse(read('../fixtures/sample-config.json')));
+  const files = renderCards(JSON.parse(read('../fixtures/sample-stats.json')), theme, { settings });
   const names = Object.keys(files);
-  assert.deepEqual(names, ['codeforces.svg', 'codeforces-full.svg', 'codechef.svg', 'codechef-full.svg']);
+  // Each card has a file in docs/cards, and each file there is a card.
+  assert.deepEqual([...names].sort(), readdirSync(new URL('../docs/cards', import.meta.url)).sort(), 'Run: npm run samples');
   for (const name of names) {
     assert.ok(files[name] === read(`../docs/cards/${name}`), `${name} changed. Look at the new card, then run: npm run samples`);
   }

@@ -1,0 +1,14 @@
+{
+  "github": {
+    "username": "sample-user",
+    "city": {
+      "views": ["weeks", "months", "years", "days"],
+      "autoSwitch": true
+    }
+  },
+  "platforms": {
+    "leetcode": { "username": "sample-user" },
+    "codeforces": { "username": "sample-user" },
+    "codechef": { "username": "sample_user" }
+  }
+}

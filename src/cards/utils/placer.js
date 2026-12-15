@@ -17,6 +17,13 @@ export function createPlacer(cardWidth, ridge = []) {
     },
     isFree,
     isOffRidge,
+    // A copy with the same boxes taken. The boxes that the copy takes later are not taken in this placer.
+    fork() {
+      const copy = createPlacer(cardWidth, ridge);
+      copy.reserve(...taken);
+      return copy;
+    },
+    boxes: () => [...taken],
     // Takes the first free position. A position that also keeps the ridge clear has priority.
     // Returns null when there is no free position.
     place(width, height, positions) {

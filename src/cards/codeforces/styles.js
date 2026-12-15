@@ -1,10 +1,13 @@
 // The CSS animations of the Codeforces card, by class name.
+
+import { SKY_ANIMATIONS } from '../utils/sky.js';
+
 export const ANIMATIONS = {
   drift: '@keyframes drift{50%{transform:translateX(30px)}}.drift{animation:drift 11s ease-in-out infinite}',
   flag: '@keyframes wave{50%{transform:scaleX(.68)}}.flag{animation:wave 1.4s ease-in-out infinite}',
   ridge: '@keyframes draw{from{stroke-dashoffset:100}}.ridge{stroke-dasharray:100;animation:draw 3s ease-out backwards}',
   climber: '@keyframes climb{50%{transform:translateY(-2px)}}.climber{animation:climb 1.8s ease-in-out infinite}',
-  meteor: '@keyframes meteor{0%{transform:none;opacity:0}1%{opacity:1}7%,100%{transform:translate(120px,40px);opacity:0}}.meteor{opacity:0;animation:meteor 9s linear infinite}',
+  meteor: SKY_ANIMATIONS.meteor,
   firefly: '@keyframes firefly{50%{opacity:.1;transform:translate(8px,-9px)}}.firefly{animation:firefly 5s ease-in-out infinite}',
   snowflake: '@keyframes snow{from{transform:translate(0,-40px);opacity:0}20%,80%{opacity:.8}to{transform:translate(-14px,60px);opacity:0}}.snowflake{opacity:.7;animation:snow 6s linear infinite}',
   ember: '@keyframes ember{from{transform:translateY(40px);opacity:0}30%{opacity:1}to{transform:translate(10px,-70px);opacity:0}}.ember{opacity:.8;animation:ember 6s linear infinite}',

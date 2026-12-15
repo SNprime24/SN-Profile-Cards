@@ -2,6 +2,7 @@
 // `back` is behind the mountain, `middle` is in front of it, `front` is in front of the labels on the ridge.
 
 import { px } from '../../svg.js';
+import { meteor } from '../utils/sky.js';
 
 const circle = (x, y, r, fill, attributes = '') => `<circle cx="${px(x)}" cy="${px(y)}" r="${px(r)}" fill="${fill}" ${attributes}/>`;
 const glow = (x, y, rx, ry, fill, opacity) => `<ellipse cx="${px(x)}" cy="${px(y)}" rx="${px(rx)}" ry="${px(ry)}" fill="${fill}" opacity="${opacity}" filter="url(#blur)"/>`;
@@ -9,7 +10,7 @@ const sun = (x, y, r) => glow(x, y, r * 2.6, r * 2, '#ffd27a', 0.5) + circle(x, 
 
 const ribbon = (w, color, opacity) => `<g class="drift"><path d="M-60 190Q${px(w * 0.2)} 60 ${px(w * 0.48)} 128T${w + 70} 50V128Q${px(w * 0.7)} 150 ${px(w * 0.5)} 190T-60 250z" fill="${color}" opacity="${opacity}" filter="url(#blur)"/></g>`;
 
-const meteors = (w, count) => Array.from({ length: count }, (_, i) => `<path class="meteor" style="animation-delay:${px(i * 2.3 + 1)}s" d="M${px(w * (0.3 + i * 0.18))} ${14 + i * 16}l46 15" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`).join('');
+const meteors = (w, count) => Array.from({ length: count }, (_, i) => meteor(w * (0.3 + i * 0.18), 14 + i * 16, px(i * 2.3 + 1))).join('');
 
 const clouds = ({ width, random }, y, fill, opacity) => {
   const puffs = Array.from({ length: Math.ceil(width / 52) + 2 }, (_, i) => `<ellipse cx="${i * 52 - 30}" cy="${y + (i % 3) * 6}" rx="${px(38 + random() * 22)}" ry="${px(11 + random() * 8)}" fill="${fill}"/>`);
