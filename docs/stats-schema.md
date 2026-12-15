@@ -8,7 +8,7 @@ The code version of this schema is [`src/schema.js`](../src/schema.js). When you
 
 - All times are UTC, in the format `YYYY-MM-DDTHH:MM:SSZ`.
 - All dates are in the format `YYYY-MM-DD`.
-- Counts are integers, 0 or more.
+- Counts are integers, 0 or more. Only a Codeforces rating can be less than 0.
 - A field with `| null` can be `null`, for example a rating before the first rated contest.
 - A field that is not in this document is an error.
 
@@ -69,7 +69,9 @@ A **streak** is `{ length, start, end }`. `start` and `end` are dates, or `null`
 | `rank` | string \| null | The current rank, for example `specialist`. |
 | `maxRank` | string \| null | The highest rank. |
 | `contests` | integer | Rated contests. |
-| `history` | list | `{ contestId, name, date, rating }`, the rating after each rated contest, oldest first. |
+| `history` | list | `{ contestId, name, date, rating, place }`, the rating and the place after each rated contest, oldest first. |
+| `solved.total` | integer | Different problems solved. Some problems have no difficulty, so this can be more than the sum of `byDifficulty`. |
+| `solved.byDifficulty` | list | `{ difficulty, count }`, the problems solved at each difficulty, lowest difficulty first. |
 
 ## `codechef.data`
 
