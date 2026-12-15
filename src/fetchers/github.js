@@ -70,6 +70,7 @@ export async function fetchGithub(username, { fetch, wait = sleep, token = proce
       currentStreak: currentStreak(allDays, today),
       longestStreak: longestStreak(allDays),
       calendar: lastYear,
+      years: yearTotals(allDays),
     },
     topRepos: topRepos(repos, username),
     languages: topLanguages(repos),
@@ -104,6 +105,16 @@ const calendarDays = (calendar) => calendar.weeks.flatMap((week) => week.contrib
 function mergeDays(days) {
   const byDate = new Map(days.map((day) => [day.date, day.count]));
   return [...byDate].sort(([a], [b]) => a.localeCompare(b)).map(([date, count]) => ({ date, count }));
+}
+
+// The contributions of each year, oldest first.
+export function yearTotals(days) {
+  const totals = new Map();
+  for (const day of days) {
+    const year = Number(day.date.slice(0, 4));
+    totals.set(year, (totals.get(year) ?? 0) + day.count);
+  }
+  return [...totals].sort(([a], [b]) => a - b).map(([year, total]) => ({ year, total }));
 }
 
 const NO_STREAK = { length: 0, start: null, end: null };

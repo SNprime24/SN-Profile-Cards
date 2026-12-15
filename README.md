@@ -40,7 +40,28 @@ The player in these cards is invented.
 
 ### GitHub
 
-A city at night. Each building is one week of the last year, and its height shows the contributions in that week. Each window is one day, and a brighter window is a busier day. The flag is on the busiest week, and the moon shows the current streak. The Taj Mahal and India Gate stand behind the city, and kites, fireworks and shooting stars fill the sky.
+A city at night. A taller building has more contributions, and the lit windows show the busy days. The flag is on the busiest building, and the moon shows the current streak. The Taj Mahal and India Gate stand behind the city, and kites, fireworks and shooting stars fill the sky.
+
+The city card has 4 views. The number under the title counts the same days as the view.
+
+| View | One building for each | Number under the title |
+|---|---|---|
+| `days` | day of the last 30 days | contributions in the last month |
+| `weeks` | week of the last year | contributions in the last year |
+| `months` | month of the last year | contributions in the last year |
+| `years` | year since the first contribution | contributions since that year |
+
+Each view has its own card file. `github.svg` uses the `github.city` setting in `profile-config.json`:
+
+```json
+"github": {
+  "username": "your-name",
+  "city": { "views": ["weeks", "months", "years", "days"], "autoSwitch": true }
+}
+```
+
+- `views`: the views for `github.svg`, in order. The default is `["weeks"]`.
+- `autoSwitch`: with `true`, `github.svg` shows each view for 5 seconds, in turn, with tabs that show the view names. With `false` (the default), `github.svg` shows only the first view. A viewer who asks for less motion sees only the first view.
 
 The languages card is a metro line. Each coloured section is the share of one language. The card leaves out Jupyter notebooks, because a notebook file also holds its output. Each repo card is a small shop with the name, the description, the main language and the stars of one repo.
 
@@ -48,18 +69,20 @@ The fetcher uses the GitHub GraphQL API. It needs a token in `GITHUB_TOKEN`.
 
 | File | Size |
 |---|---|
-| `github.svg` | 414 × 596, for half of the README width |
-| `github-full.svg` | 840 × 520, for the full README width |
+| `github.svg` | 414 × 596, for half of the README width. It follows the `github.city` setting. |
+| `github-full.svg` | 840 × 520, for the full README width. It follows the `github.city` setting. |
+| `github-days.svg`, `github-weeks.svg`, `github-months.svg`, `github-years.svg` | 414 × 596, one view only. Each also has a `-full` file of 840 × 520. |
 | `github-languages.svg` | 414 × 236, with the 4 largest languages |
 | `github-languages-full.svg` | 840 × 236, with the 6 largest languages |
 | `github-repo-1.svg` to `github-repo-6.svg` | 414 × 206, one for each top repo by stars |
 
-<p align="center"><img src="docs/cards/github.svg" width="414" alt="Sample GitHub city card, half width"></p>
-<p align="center"><img src="docs/cards/github-full.svg" width="840" alt="Sample GitHub city card, full width"></p>
+<p align="center"><img src="docs/cards/github.svg" width="414" alt="Sample GitHub city card with the auto switch, half width"></p>
+<p align="center"><img src="docs/cards/github-full.svg" width="840" alt="Sample GitHub city card with the auto switch, full width"></p>
+<p align="center"><img src="docs/cards/github-days.svg" width="414" alt="Sample GitHub city card, days view"> <img src="docs/cards/github-years.svg" width="414" alt="Sample GitHub city card, years view"></p>
 <p align="center"><img src="docs/cards/github-languages-full.svg" width="840" alt="Sample GitHub languages card, full width"></p>
 <p align="center"><img src="docs/cards/github-repo-1.svg" width="414" alt="Sample GitHub repo card"> <img src="docs/cards/github-repo-2.svg" width="414" alt="Sample GitHub repo card"></p>
 
-The user in these cards is invented. A user with fewer than 6 repos gets fewer repo cards.
+The user in these cards is invented, and `fixtures/sample-config.json` turns on the auto switch. A user with fewer than 6 repos gets fewer repo cards.
 
 ## Development
 
@@ -69,7 +92,7 @@ You need Node 24 or later. The project has no packages, so you do not run `npm i
 npm test        # run the tests (no network calls)
 npm run lint    # check the syntax and the format of the files
 npm run fetch -- --config profile-config.json --out out/stats.json
-npm run render -- --stats fixtures/sample-stats.json --out out/cards
+npm run render -- --stats fixtures/sample-stats.json --config fixtures/sample-config.json --out out/cards
 npm run samples # make the cards in docs/cards and docs/gallery again, after a design change
 ```
 
@@ -82,7 +105,8 @@ src/fetch.js        Gets the data of each platform and writes stats.json
 src/render.js       Makes the SVG cards from stats.json
 src/schema.js       The stats.json schema and its check
 src/fetchers/       One fetcher for each platform
-src/cards/          One folder for each card
+src/cards/          One folder for each platform
+src/cards/github/   One folder for each GitHub card: Overall (the city), Languages and Repo
 src/cards/utils/    Shared parts of the cards: the frame, header, badge, facts panel, sky and label placer
 src/svg.js          Shared helpers to write SVG
 src/themes/         The colour themes of the cards

@@ -46,6 +46,7 @@ Each entry in `platforms` has these fields:
 | `contributions.currentStreak` | streak | The streak that includes today or yesterday. |
 | `contributions.longestStreak` | streak | The longest streak in all years. |
 | `contributions.calendar` | list of `{ date, count }` | Contributions for each day of the last year. |
+| `contributions.years` | list of `{ year, total }` | Contributions in each year since the first contribution, oldest first. |
 | `topRepos` | list | `{ name, description, stars, forks, language, languageColor }`. `description`, `language` and `languageColor` can be `null`. |
 | `languages` | list | `{ name, color, percent }`. `color` can be `null`. |
 

@@ -1,22 +1,32 @@
 import { renderCodechef } from './codechef/index.js';
 import { renderCodeforces } from './codeforces/index.js';
-import { renderGithubCity } from './github/city.js';
-import { renderGithubLanguages } from './github/languages.js';
-import { renderGithubRepo } from './github/repo.js';
+import { cardSettings } from '../config.js';
+import { renderGithubCity, VIEWS } from './github/Overall/index.js';
+import { renderGithubLanguages } from './github/Languages/index.js';
+import { renderGithubRepo } from './github/Repo/index.js';
 import { FULL_WIDTH, HALF_WIDTH } from './utils/layout.js';
 
 // The number of repo cards. The fetcher keeps this number of top repos.
 const REPO_CARDS = 6;
 
-// One entry for each card: { name, platform, render(entry, theme) => svg string, or null for no card }.
-// `entry` is stats.platforms[platform]. Issue #5 adds the LeetCode cards.
+// The main city card: all the views in turn with autoSwitch, or else the first view.
+const cityViews = ({ github }) => (github.autoSwitch ? github.cityViews : github.cityViews.slice(0, 1));
+
+// One entry for each card: { name, platform, render(entry, theme, settings) => svg string, or null for no card }.
+// `entry` is stats.platforms[platform], and `settings` comes from cardSettings() in src/config.js.
+// Issue #5 adds the LeetCode cards.
 export const CARDS = [
   { name: 'codeforces', platform: 'codeforces', render: (entry, theme) => renderCodeforces(entry, theme, { width: HALF_WIDTH }) },
   { name: 'codeforces-full', platform: 'codeforces', render: (entry, theme) => renderCodeforces(entry, theme, { width: FULL_WIDTH }) },
   { name: 'codechef', platform: 'codechef', render: (entry, theme) => renderCodechef(entry, theme, { width: HALF_WIDTH }) },
   { name: 'codechef-full', platform: 'codechef', render: (entry, theme) => renderCodechef(entry, theme, { width: FULL_WIDTH }) },
-  { name: 'github', platform: 'github', render: (entry, theme) => renderGithubCity(entry, theme, { width: HALF_WIDTH }) },
-  { name: 'github-full', platform: 'github', render: (entry, theme) => renderGithubCity(entry, theme, { width: FULL_WIDTH }) },
+  { name: 'github', platform: 'github', render: (entry, theme, settings = cardSettings()) => renderGithubCity(entry, theme, { width: HALF_WIDTH, views: cityViews(settings) }) },
+  { name: 'github-full', platform: 'github', render: (entry, theme, settings = cardSettings()) => renderGithubCity(entry, theme, { width: FULL_WIDTH, views: cityViews(settings) }) },
+  // One city card for each view, so that a README can show one view only.
+  ...VIEWS.flatMap((view) => [
+    { name: `github-${view}`, platform: 'github', render: (entry, theme) => renderGithubCity(entry, theme, { width: HALF_WIDTH, views: [view] }) },
+    { name: `github-${view}-full`, platform: 'github', render: (entry, theme) => renderGithubCity(entry, theme, { width: FULL_WIDTH, views: [view] }) },
+  ]),
   { name: 'github-languages', platform: 'github', render: (entry, theme) => renderGithubLanguages(entry, theme, { width: HALF_WIDTH }) },
   { name: 'github-languages-full', platform: 'github', render: (entry, theme) => renderGithubLanguages(entry, theme, { width: FULL_WIDTH }) },
   // A user with fewer repos gets fewer repo cards.

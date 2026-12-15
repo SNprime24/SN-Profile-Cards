@@ -1,8 +1,8 @@
 // The languages card: a metro line. The length of each coloured section is the share of that language.
 
-import { BOLD, END, px, rect, text } from '../../svg.js';
-import { renderCard } from '../utils/card.js';
-import { HALF_WIDTH, isFullWidth } from '../utils/layout.js';
+import { BOLD, END, px, rect, text } from '../../../svg.js';
+import { renderCard } from '../../utils/card.js';
+import { HALF_WIDTH, isFullWidth } from '../../utils/layout.js';
 
 const HEIGHT = 236;
 // Notebooks hold their output in the file, so their size says little about the code.

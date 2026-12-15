@@ -1,9 +1,9 @@
 // A repo card: a small shop at night. The sign has the repo name, the board has the description,
 // and the awning has the colour of the main language.
 
-import { BOLD, formatNumber, MIDDLE, rect, seededRandom, text } from '../../svg.js';
-import { blurFilter, renderCard, verticalGradient } from '../utils/card.js';
-import { HALF_WIDTH } from '../utils/layout.js';
+import { BOLD, formatNumber, MIDDLE, rect, seededRandom, text } from '../../../svg.js';
+import { blurFilter, renderCard, verticalGradient } from '../../utils/card.js';
+import { HALF_WIDTH } from '../../utils/layout.js';
 
 const HEIGHT = 206;
 const ANIMATIONS = {

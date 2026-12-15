@@ -74,6 +74,8 @@ test('the data comes from the profile, all repo pages and all contribution years
       // From 25 December to 28 December in 2025, then 28 and 29 December in the last year: 2025-12-25 to 2025-12-29.
       longestStreak: { length: 5, start: '2025-12-25', end: '2025-12-29' },
       calendar: 10,
+      // Where the year and the last year have the same day, the last year is used: 3+3+3+1+2+0+3 and 4+5+0+2+2+1.
+      years: [{ year: 2025, total: 15 }, { year: 2026, total: 14 }],
     },
     // The profile repo is left out. An empty description is null.
     topRepos: [

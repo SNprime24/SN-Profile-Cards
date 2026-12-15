@@ -30,6 +30,7 @@ const DATA = {
       currentStreak: streak,
       longestStreak: streak,
       calendar: arr(obj({ date, count: int })),
+      years: arr(obj({ year: int, total: int })),
     }),
     topRepos: arr(obj({
       name: str,

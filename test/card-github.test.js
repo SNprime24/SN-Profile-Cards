@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { renderGithubCity } from '../src/cards/github/city.js';
-import { renderGithubLanguages } from '../src/cards/github/languages.js';
-import { lines, renderGithubRepo } from '../src/cards/github/repo.js';
+import { renderGithubCity, VIEWS } from '../src/cards/github/Overall/index.js';
+import { renderGithubLanguages } from '../src/cards/github/Languages/index.js';
+import { lines, renderGithubRepo } from '../src/cards/github/Repo/index.js';
 import { FULL_WIDTH, HALF_WIDTH } from '../src/cards/utils/layout.js';
+import { cardSettings } from '../src/config.js';
 import { renderCards } from '../src/render.js';
 import theme from '../src/themes/tokyonight.js';
 import { svgProblems } from './helpers/svg-problems.js';
@@ -19,6 +20,8 @@ const sampleWith = (change) => {
   return entry;
 };
 const count = (svg, pattern) => svg.match(pattern)?.length ?? 0;
+// The texts of the labels under the street, in order.
+const streetNames = (svg) => [...svg.matchAll(/y="426" font-size="12" fill="[^"]+" (?:text-anchor="middle")?\s*>([^<]+)</g)].map((m) => m[1]);
 const repo = (values) => ({ name: 'sample-repo', description: 'A sample repo.', stars: 3, forks: 2, language: 'Go', languageColor: '#00ADD8', ...values });
 
 test('the sample user gives valid city cards', () => {
@@ -134,10 +137,97 @@ test('a repo name and description cannot add SVG code', () => {
   assert.match(svg, /&quot;&amp;&lt;b&gt;/);
 });
 
-test('the renderer makes one repo card for each top repo', () => {
+test('the renderer makes one card for each city view and one repo card for each top repo', () => {
   const names = Object.keys(renderCards(fixture(), theme)).filter((name) => name.startsWith('github'));
   assert.deepEqual(names, [
-    'github.svg', 'github-full.svg', 'github-languages.svg', 'github-languages-full.svg',
+    'github.svg', 'github-full.svg',
+    'github-days.svg', 'github-days-full.svg', 'github-weeks.svg', 'github-weeks-full.svg',
+    'github-months.svg', 'github-months-full.svg', 'github-years.svg', 'github-years-full.svg',
+    'github-languages.svg', 'github-languages-full.svg',
     'github-repo-1.svg', 'github-repo-2.svg', 'github-repo-3.svg', 'github-repo-4.svg',
   ]);
+});
+
+test('each city view gives valid cards with the total of its own days', () => {
+  const { calendar } = sample().data.contributions;
+  const lastDays = calendar.slice(-30).reduce((sum, day) => sum + day.count, 0);
+  const expected = {
+    days: [lastDays, 'contributions in the last month', 'Best day'],
+    weeks: [894, 'contributions in the last year', 'Best week'],
+    months: [894, 'contributions in the last year', 'Best month'],
+    years: [3000, 'contributions since 2022', 'Best year'],
+  };
+  for (const view of VIEWS) {
+    for (const width of [HALF_WIDTH, FULL_WIDTH]) {
+      const svg = renderGithubCity(sample(), theme, { width, views: [view] });
+      const [total, words, best] = expected[view];
+      assert.deepEqual(svgProblems(svg), [], view);
+      assert.match(svg, new RegExp(`aria-label="GitHub: ${total.toLocaleString('en-US')} ${words}, current streak 5 days"`), view);
+      assert.match(svg, new RegExp(`>${best}: `), view);
+      assert.doesNotMatch(svg, /class="view"/, 'one view has no switch');
+    }
+  }
+});
+
+test('the city views have one building for each of the last 30 days, each month and each year', () => {
+  const buildings = (view) => count(renderGithubCity(sample(), theme, { views: [view] }), /height="1\.4" fill="#4a5aa8"/g);
+  const months = new Set(sample().data.contributions.calendar.map((day) => day.date.slice(0, 7)));
+  assert.equal(buildings('days'), 30);
+  assert.equal(buildings('months'), months.size);
+  assert.equal(buildings('years'), 5);
+});
+
+test('the days view shows each 5th date, and the months view shows each month name one time', () => {
+  // The sample calendar ends on 11 December 2026.
+  assert.deepEqual(streetNames(renderGithubCity(sample(), theme, { views: ['days'] })), ['16 Nov', '21', '26', '1 Dec', '6', '11']);
+  const months = streetNames(renderGithubCity(sample(), theme, { views: ['months'] }));
+  assert.deepEqual(months, ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
+  // When the newest month has only a few days, the oldest month keeps the name.
+  const short = sampleWith((data) => { data.contributions.calendar = data.contributions.calendar.filter((day) => day.date <= '2026-12-05'); });
+  assert.deepEqual(streetNames(renderGithubCity(short, theme, { views: ['months'] })), ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']);
+});
+
+test('the auto switch shows the views in turn, with tabs and the total of each view', () => {
+  const views = ['weeks', 'months', 'years', 'days'];
+  for (const width of [HALF_WIDTH, FULL_WIDTH]) {
+    const svg = renderGithubCity(sample(), theme, { width, views });
+    assert.deepEqual(svgProblems(svg), []);
+    assert.ok(svg.length < 200_000, `the card has ${svg.length} characters`);
+    assert.match(svg, /\.view\{animation:view 20s linear infinite\}/);
+    for (const name of ['Weeks', 'Months', 'Years', 'Days']) assert.match(svg, new RegExp(`>${name}</text>`));
+    for (const best of ['Best week', 'Best month', 'Best year', 'Best day']) assert.match(svg, new RegExp(`>${best}: `));
+    assert.match(svg, />contributions since 2022</);
+    // The first view shows when there is no motion. The other views wait for their turn.
+    assert.equal(count(svg, /class="view" style="animation-delay:0s">/g), 4);
+    assert.equal(count(svg, /class="view" style="animation-delay:15s" opacity="0">/g), 4);
+    assert.match(svg, /aria-label="GitHub: 894 contributions in the last year/);
+  }
+});
+
+test('a user with no years gets a valid years view', () => {
+  const svg = renderGithubCity(sampleWith((data) => { data.contributions.years = []; }), theme, { views: ['years'] });
+  assert.deepEqual(svgProblems(svg), []);
+  assert.match(svg, />contributions in all years</);
+});
+
+test('an unknown city view fails', () => {
+  assert.throws(() => renderGithubCity(sample(), theme, { views: ['hours'] }), /Not valid: hours/);
+  assert.throws(() => renderGithubCity(sample(), theme, { views: [] }), /no views/);
+});
+
+test('the city settings come from profile-config.json', () => {
+  assert.deepEqual(cardSettings(), { github: { cityViews: ['weeks'], autoSwitch: false } });
+  const config = { github: { username: 'gh-user', city: { views: ['months', 'days'], autoSwitch: true } } };
+  assert.deepEqual(cardSettings(config), { github: { cityViews: ['months', 'days'], autoSwitch: true } });
+  assert.throws(() => cardSettings({ github: { city: { views: ['hours'] } } }), /github\.city\.views/);
+  assert.throws(() => cardSettings({ github: { city: { views: 'days' } } }), /github\.city\.views/);
+  assert.throws(() => cardSettings({ github: { city: { autoSwitch: 'yes' } } }), /autoSwitch/);
+});
+
+test('the main city card follows the settings, and the view cards do not', () => {
+  const auto = renderCards(fixture(), theme, { settings: cardSettings({ github: { city: { views: ['months', 'days'], autoSwitch: true } } }) });
+  assert.match(auto['github.svg'], />Months<\/text>.*>Days<\/text>/);
+  assert.doesNotMatch(auto['github-months.svg'], /class="view"/);
+  const first = renderCards(fixture(), theme, { settings: cardSettings({ github: { city: { views: ['months', 'days'], autoSwitch: false } } }) });
+  assert.equal(first['github.svg'], first['github-months.svg']);
 });

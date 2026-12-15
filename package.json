@@ -13,6 +13,6 @@
     "lint": "node scripts/lint.js",
     "fetch": "node src/fetch.js",
     "render": "node src/render.js",
-    "samples": "node src/render.js --stats fixtures/sample-stats.json --out docs/cards && node scripts/gallery.js"
+    "samples": "node src/render.js --stats fixtures/sample-stats.json --config fixtures/sample-config.json --out docs/cards && node scripts/gallery.js"
   }
 }
