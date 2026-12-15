@@ -506,6 +506,7 @@
         "rating": 1650,
         "highestRating": 1702,
         "stars": 3,
+        "division": "Div 2",
         "globalRank": 12345,
         "countryRank": 9876,
         "contests": 3,
@@ -515,19 +516,22 @@
             "code": "SAMPLE01",
             "name": "Sample Starters 1",
             "date": "2026-02-04",
-            "rating": 1500
+            "rating": 1500,
+            "place": 3120
           },
           {
             "code": "SAMPLE02",
             "name": "Sample Starters 2",
             "date": "2026-05-13",
-            "rating": 1702
+            "rating": 1702,
+            "place": 1480
           },
           {
             "code": "SAMPLE03",
             "name": "Sample Starters 3",
             "date": "2026-08-19",
-            "rating": 1650
+            "rating": 1650,
+            "place": 2210
           }
         ]
       }

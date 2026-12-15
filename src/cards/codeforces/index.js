@@ -1,23 +1,25 @@
 // The Codeforces card: the rating history as a mountain. The rank chooses the scene.
 
-import { BOLD, END, escapeXml, FONT, formatDate, formatNumber, halo, MIDDLE, px, rect, seededRandom, text } from '../../svg.js';
-import { createPlacer } from './placer.js';
+import { BOLD, formatDate, formatNumber, halo, MIDDLE, px, rect, seededRandom, text } from '../../svg.js';
+import { badgeWidth, drawBadge } from '../utils/badge.js';
+import { blurFilter, renderCard, verticalGradient } from '../utils/card.js';
+import { drawFacts } from '../utils/facts.js';
+import { drawRating, drawTitle, drawUnrated } from '../utils/header.js';
+import { cardHeight, HALF_WIDTH, isFullWidth } from '../utils/layout.js';
+import { createPlacer } from '../utils/placer.js';
+import { drawStars } from '../utils/sky.js';
 import { rankOf, RANKS } from './ranks.js';
 import { buildRidge } from './ridge.js';
-import { drawScene, drawStars } from './scenes.js';
-import { stylesFor } from './styles.js';
+import { drawScene } from './scenes.js';
+import { ANIMATIONS } from './styles.js';
 import { summarize } from './summary.js';
 
-export const HALF_WIDTH = 414;
-export const FULL_WIDTH = 840;
-
-const PANEL_Y = 432;
 const TREE_Y = 402;
 
 export function renderCodeforces(entry, theme, { width = HALF_WIDTH } = {}) {
   const facts = summarize(entry.data);
-  const full = width > 600;
-  const height = full ? 520 : 596;
+  const full = isFullWidth(width);
+  const height = cardHeight(full);
   const rank = facts.rank ?? RANKS[0];
   const ridge = buildRidge(facts, width, full);
   const placer = createPlacer(width, ridge.points);
@@ -32,51 +34,35 @@ export function renderCodeforces(entry, theme, { width = HALF_WIDTH } = {}) {
   const trees = drawTrees(ctx);
   const milestones = drawMilestones(ctx);
   ctx.peaks = findPeaks(ctx);
-  const stars = drawStars(ctx, rank.scene);
+  const stars = drawStars(ctx, { spacing: rank.scene === 'space' || rank.scene === 'summit' ? 3 : 9 });
   const scene = drawScene(rank.scene, ctx);
 
   const body = [
     rect(0, 0, width, height, 'url(#sky)'), stars, scene.back,
     drawHills(ctx), drawMountain(ctx, scene.rock), drawContours(ctx), goal.line, drawRidgeLine(ctx),
     `<path d="M-4 ${height}V372Q${px(width * 0.25)} 350 ${px(width * 0.5)} 368T${width + 4} 356V${height}z" fill="${theme.ground}"/>`,
-    scene.middle, milestones, goal.label, flag, drawClimber(ctx), scene.front, header, trees, drawFacts(ctx),
+    scene.middle, milestones, goal.label, flag, drawClimber(ctx), scene.front, header, trees, drawFacts(ctx, factItems(facts)),
   ].join('');
 
   const label = facts.rated
     ? `Codeforces: rating ${formatNumber(facts.rating)}, ${rank.name}, highest ${formatNumber(facts.highest)}`
     : 'Codeforces: no rated contests yet';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(label)}" font-family="${FONT}">` +
-    `<defs>${drawDefs(ctx)}</defs><style>${stylesFor(body)}</style><g clip-path="url(#card)">${body}</g></svg>\n`;
+  return renderCard({ width, height, label, defs: drawDefs(ctx), body, animations: ANIMATIONS });
 }
 
 const rankName = (rank, full) => (full ? rank.name : rank.short);
-const badgeWidth = (label, size) => label.length * size * 0.53 + size * 1.2;
 
-// A label on the colour of a rank.
-function badge(x, y, size, rank, label, theme) {
-  const width = badgeWidth(label, size);
-  const height = size * 1.6;
-  const shadow = rect(x - 2, y - 2, width + 4, height + 4, '#05060f', 'rx="7" opacity=".6"');
-  const [textX, textY] = [x + width / 2, y + size * 1.16];
-  if (!rank.twoColors) {
-    return shadow + rect(x, y, width, height, rank.color, 'rx="5"') + text(textX, textY, size, theme.ink, label, `${MIDDLE} ${BOLD}`);
-  }
-  const first = /^[A-Z]/.test(label) ? label[0] : '';
-  return shadow + rect(x, y, width, height, '#0b0710', `rx="5" stroke="${rank.color}" stroke-width="2"`) +
-    `<text x="${px(textX)}" y="${px(textY)}" font-size="${size}" fill="#ff7a80" ${MIDDLE} ${BOLD}><tspan fill="${theme.text}">${first}</tspan>${escapeXml(label.slice(first.length))}</text>`;
-}
-
-function drawHeader({ facts, theme, width, full, rank, placer, now }, username) {
-  const userWidth = username.length * 8 + 14;
-  placer.reserve({ x: 14, y: 10, width: 150, height: 84 }, { x: width - userWidth, y: 14, width: userWidth, height: 24 });
-  const title = text(24, 34, 18, theme.text, 'Codeforces', BOLD) + text(width - 14, 32, 14, theme.soft, username, END);
+function drawHeader(ctx, username) {
+  const { facts, theme, full, rank, placer, now } = ctx;
+  placer.reserve({ x: 14, y: 10, width: 150, height: 84 });
+  const title = drawTitle(ctx, 'Codeforces', username);
   if (!facts.rated) {
     placer.reserve({ x: 14, y: 92, width: 170, height: 28 });
-    return title + text(24, 80, 42, theme.text, 'Unrated', `${BOLD} letter-spacing="-1"`) + text(24, 108, 15, theme.soft, 'No rated contests yet');
+    return title + drawUnrated(theme);
   }
   const { name, size, width: nameWidth } = rankBadge(rank, full);
   placer.reserve({ x: 14, y: 92, width: nameWidth + 16, height: 38 }, { x: now.x - 14, y: now.y - 44, width: 34, height: 50 });
-  return title + text(24, 85, 54, theme.text, formatNumber(facts.rating), `${BOLD} letter-spacing="-1.5"`) + badge(24, 97, size, rank, name, theme);
+  return title + drawRating(theme, facts.rating) + drawBadge(24, 97, size, rank, name, theme);
 }
 
 function rankBadge(rank, full) {
@@ -121,7 +107,7 @@ function drawGoal({ facts, theme, width, full, rank, ridge, placer, now }) {
   const start = y > 88 && y < 132 ? 34 + rankBadge(rank, full).width : 0;
   return {
     line: `<path d="M${px(start)} ${px(y)}H${width}" stroke="${next.color}" stroke-width="1.6" stroke-dasharray="7 6"/>`,
-    label: spot ? badge(spot.x, spot.y, 14, next, label, theme) : '',
+    label: spot ? drawBadge(spot.x, spot.y, 14, next, label, theme) : '',
   };
 }
 
@@ -144,7 +130,7 @@ function drawMilestones({ facts, theme, full, rank, ridge, placer }) {
       : null;
     if (spot) {
       badgesLeft--;
-      badges += `<path d="M${px(x)} ${px(y)}V${px(spot.y + 4)}" stroke="${milestone.color}" stroke-width="2.5"/>` + badge(spot.x, spot.y, 15, milestone, label, theme) +
+      badges += `<path d="M${px(x)} ${px(y)}V${px(spot.y + 4)}" stroke="${milestone.color}" stroke-width="2.5"/>` + drawBadge(spot.x, spot.y, 15, milestone, label, theme) +
         text(spot.x + 2, spot.y + 41, 14, theme.text, formatDate(history[index].date), `font-weight="600" ${halo(rank.rock[1])}`);
     }
     dots += `<circle cx="${px(x)}" cy="${px(y)}" r="${spot ? 5.5 : 3.5}" fill="#fff" stroke="${milestone.color}" stroke-width="${spot ? 3 : 2}"/>`;
@@ -262,7 +248,7 @@ function drawClimber({ facts, theme, now }) {
     `<circle cx="2" cy="-22" r="3.8" fill="#ffe0c2"/><path d="M-2 -23a4 4 0 0 1 8 0z" fill="${theme.accent}"/></g></g>`;
 }
 
-function drawFacts({ facts, theme, width, height, full }) {
+function factItems(facts) {
   const { best, wins, lastGain, solved, hardest, history, gains } = facts;
   const none = '–';
   const items = [
@@ -275,21 +261,11 @@ function drawFacts({ facts, theme, width, height, full }) {
     ['Problems solved', formatNumber(solved.total), hardest ? `hardest rated ${formatNumber(hardest)}` : 'no rated problems yet'],
     ['Contests', formatNumber(history.length), history.length > 1 ? `rating went up in ${formatNumber(gains)}` : `rated contest${history.length === 1 ? '' : 's'}`],
   ];
-  const columns = full ? 4 : 2;
-  const columnWidth = (width - 20) / columns;
-  let panel = rect(0, PANEL_Y, width, height - PANEL_Y, theme.panel);
-  items.forEach(([label, value, note], i) => {
-    const x = 24 + (i % columns) * columnWidth;
-    const y = PANEL_Y + Math.floor(i / columns) * 80;
-    if (i % columns) panel += rect(x - 20, y + 14, 1, 58, theme.divider);
-    panel += text(x, y + 25, 14, theme.muted, label) + text(x, y + 54, 27, theme.text, value, BOLD) + text(x, y + 74, 13, theme.muted, note);
-  });
-  return full ? panel : panel + rect(24, PANEL_Y + 80, width - 48, 1, theme.divider);
+  return items;
 }
 
 function drawDefs(ctx) {
-  const { facts, rank, width, height, ridge } = ctx;
-  const vertical = (id, colors, offsets) => `<linearGradient id="${id}" x2="0" y2="1">${colors.map((c, i) => `<stop offset="${offsets[i]}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  const { facts, rank, ridge } = ctx;
   let ranks = '';
   if (facts.rated) {
     // The ridge line changes its colour at each rank.
@@ -299,8 +275,8 @@ function drawDefs(ctx) {
   }
   const summit = rank.scene !== 'summit' ? '' : '<radialGradient id="halo"><stop stop-color="#ffe28a" stop-opacity=".85"/><stop offset=".35" stop-color="#ffb83c" stop-opacity=".4"/><stop offset="1" stop-color="#ffb83c" stop-opacity="0"/></radialGradient>' +
     '<linearGradient id="ray" x2="0" y1="1" y2="0"><stop stop-color="#ffe9a8" stop-opacity=".4"/><stop offset=".8" stop-color="#ffd45e" stop-opacity="0"/></linearGradient>';
-  return `<clipPath id="card"><rect width="${width}" height="${height}" rx="12"/></clipPath><clipPath id="mountain"><path d="${mountainPath(ctx)}"/></clipPath>` +
-    vertical('sky', rank.sky, [0, 0.28, 0.5]) + vertical('rock', rank.rock, [0, 0.6]) + ranks +
+  return `<clipPath id="mountain"><path d="${mountainPath(ctx)}"/></clipPath>` +
+    verticalGradient('sky', rank.sky, [0, 0.28, 0.5]) + verticalGradient('rock', rank.rock, [0, 0.6]) + ranks +
     '<linearGradient id="shadow" x2="0" y2="1"><stop stop-color="#0a0d20" stop-opacity=".42"/><stop offset="1" stop-color="#0a0d20" stop-opacity="0"/></linearGradient>' + summit +
-    '<filter id="blur" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="20"/></filter>';
+    blurFilter(20, { x: '-40%', y: '-80%', width: '180%', height: '260%' });
 }

@@ -121,16 +121,3 @@ const SCENES = {
 export function drawScene(name, ctx) {
   return { back: '', rock: '', middle: '', front: '', ...SCENES[name](ctx) };
 }
-
-export function drawStars({ width, random }, scene) {
-  const spacing = scene === 'space' || scene === 'summit' ? 3 : 9;
-  let stars = '';
-  for (let i = 0; i < width / spacing; i++) {
-    const [x, y, r] = [random() * width, random() * 190, 0.5 + random()];
-    const look = i % 3 === 0
-      ? `style="animation:twinkle ${px(2 + random() * 4)}s ${px(random() * 4)}s infinite"`
-      : `opacity="${px(0.3 + random() * 0.7)}"`;
-    stars += circle(x, y, r, '#eef1ff', look);
-  }
-  return stars;
-}
