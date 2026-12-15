@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { CONTEST_PLAYERS, NEW_PLAYER, samplePlayer, STAGE_PLAYERS } from '../fixtures/leetcode-players.js';
-import { fitTitle, renderLeetcode, renderLeetcodeContest, SHOWN, STAGES, stageOf } from '../src/cards/leetcode/index.js';
+import { renderLeetcodeContest, SHOWN } from '../src/cards/leetcode/Contest/index.js';
+import { fitTitle, renderLeetcode, STAGES, stageOf } from '../src/cards/leetcode/Problems/index.js';
 import { FULL_WIDTH, HALF_WIDTH } from '../src/cards/utils/layout.js';
 import { validateStats } from '../src/schema.js';
 import theme from '../src/themes/tokyonight.js';

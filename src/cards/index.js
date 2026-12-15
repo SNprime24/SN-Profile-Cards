@@ -4,7 +4,8 @@ import { cardSettings } from '../config.js';
 import { renderGithubCity, VIEWS } from './github/Overall/index.js';
 import { renderGithubLanguages } from './github/Languages/index.js';
 import { renderGithubRepo } from './github/Repo/index.js';
-import { renderLeetcode, renderLeetcodeContest } from './leetcode/index.js';
+import { renderLeetcodeContest } from './leetcode/Contest/index.js';
+import { renderLeetcode } from './leetcode/Problems/index.js';
 import { FULL_WIDTH, HALF_WIDTH } from './utils/layout.js';
 
 // The number of repo cards. The fetcher keeps this number of top repos.

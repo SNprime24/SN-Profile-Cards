@@ -1,6 +1,10 @@
 // The parts that both LeetCode cards share: a garden at night with the moon, far hills and fireflies.
+// The problems card is in Problems/, and the contest card is in Contest/.
 
-import { formatNumber, halo, px, text } from '../../svg.js';
+import { formatNumber, halo, px, rect, seededRandom, text } from '../../svg.js';
+import { verticalGradient } from '../utils/card.js';
+import { cardHeight, isFullWidth } from '../utils/layout.js';
+import { createPlacer } from '../utils/placer.js';
 
 // The LeetCode colours of the difficulties.
 export const DIFFICULTY_COLORS = { Easy: '#00b8a3', Medium: '#ffc01e', Hard: '#ef4743' };
@@ -11,6 +15,19 @@ export const GROUND = 398;
 // The dark outline behind a text over the sky, and over the hills.
 export const SKY_HALO = '#0a0e24';
 export const HILL_HALO = '#131840';
+// The value of a fact that has no data yet.
+export const NONE = '–';
+
+// The values that each drawing step of a card uses. The header takes its place first.
+export function createContext(width, theme, seed) {
+  const full = isFullWidth(width);
+  const placer = createPlacer(width);
+  placer.reserve({ x: 14, y: 10, width: 150, height: 120 });
+  return { width, full, height: cardHeight(full), theme, random: seededRandom(seed), placer };
+}
+
+export const drawSky = ({ width, height }) => rect(0, 0, width, height, 'url(#sky)');
+export const skyDefs = () => verticalGradient('sky', SKY, SKY_STOPS);
 
 export const ANIMATIONS = {
   fly: '@keyframes fly{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:1;transform:translate(7px,-9px)}}.fly{animation:fly 5s ease-in-out infinite}',

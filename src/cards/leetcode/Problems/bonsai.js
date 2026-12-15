@@ -1,8 +1,8 @@
 // The bonsai of the problems card. The tree grows through 5 stages with the solved count,
 // and the share of each leaf colour is the share of each difficulty.
 
-import { px, rect } from '../../svg.js';
-import { DIFFICULTY_COLORS, GROUND } from './garden.js';
+import { px, rect } from '../../../svg.js';
+import { DIFFICULTY_COLORS, GROUND } from '../garden.js';
 
 // The foot of the trunk, on the soil of the pot.
 export const BASE = 360;
