@@ -13,6 +13,7 @@ const num = { type: 'number', min: 0 };
 const rating = { type: 'integer' };
 const date = { type: 'date' };
 const datetime = { type: 'datetime' };
+const difficulty = { type: 'string', values: ['Easy', 'Medium', 'Hard'] };
 
 const streak = obj({ length: int, start: nullable(date), end: nullable(date) });
 
@@ -46,12 +47,15 @@ const DATA = {
     ranking: nullable(int),
     solved: obj({ all: int, easy: int, medium: int, hard: int }),
     totals: obj({ all: int, easy: int, medium: int, hard: int }),
+    recent: arr(obj({ title: str, slug: str, difficulty, date: datetime })),
     contest: nullable(obj({
       rating: num,
       globalRanking: int,
       attended: int,
       topPercentage: num,
+      badge: nullable(str),
     })),
+    history: arr(obj({ name: str, date, rating: num, ranking: int })),
   }),
   codeforces: obj({
     rating: nullable(rating),
@@ -112,6 +116,7 @@ function check(value, spec, path, errors) {
   switch (spec.type) {
     case 'string':
       if (typeof value !== 'string') fail('must be a string');
+      else if (spec.values && !spec.values.includes(value)) fail(`must be one of ${spec.values.join(', ')}`);
       break;
     case 'boolean':
       if (typeof value !== 'boolean') fail('must be a boolean');

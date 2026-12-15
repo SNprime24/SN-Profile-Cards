@@ -60,6 +60,10 @@ test('counts must be integers of 0 or more', () => {
   assert.match(errorsAfter((s) => { s.platforms.github.data.followers = 1.5; }).join(), /followers: must be an integer/);
 });
 
+test('a LeetCode difficulty must be Easy, Medium or Hard', () => {
+  assert.match(errorsAfter((s) => { s.platforms.leetcode.data.recent[0].difficulty = 'easy'; }).join(), /difficulty: must be one of Easy, Medium, Hard/);
+});
+
 test('null is an error, except in a nullable field', () => {
   assert.deepEqual(errorsAfter((s) => { s.platforms.leetcode.data.contest = null; }), []);
   assert.match(errorsAfter((s) => { s.platforms.leetcode.data.solved = null; }).join(), /solved: must not be null/);

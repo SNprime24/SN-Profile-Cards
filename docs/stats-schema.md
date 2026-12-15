@@ -59,7 +59,9 @@ A **streak** is `{ length, start, end }`. `start` and `end` are dates, or `null`
 | `ranking` | integer \| null | The global ranking of the profile. |
 | `solved` | `{ all, easy, medium, hard }` | Problems solved. |
 | `totals` | `{ all, easy, medium, hard }` | All problems on LeetCode. |
-| `contest` | object \| null | `{ rating, globalRanking, attended, topPercentage }`. `null` before the first contest. `rating` and `topPercentage` are numbers, not integers. |
+| `recent` | list | `{ title, slug, difficulty, date }`, the last 5 different problems that the user solved, newest first. `difficulty` is `Easy`, `Medium` or `Hard`. `date` is the time of the accepted answer. |
+| `contest` | object \| null | `{ rating, globalRanking, attended, topPercentage, badge }`. `null` before the first contest. `rating` and `topPercentage` are numbers, not integers. `badge` is the contest badge, for example `Knight` or `Guardian`, or `null`. |
+| `history` | list | `{ name, date, rating, ranking }`, the rating and the place after each contest that the user attended, oldest first. `rating` is a number, not an integer. |
 
 ## `codeforces.data`
 
