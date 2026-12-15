@@ -4,7 +4,7 @@ Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub
 
 The fetchers get the data from GitHub, LeetCode, Codeforces and CodeChef, and write `stats.json`. The renderer reads `stats.json` and makes the SVG cards. It makes no network calls. [`docs/stats-schema.md`](docs/stats-schema.md) describes `stats.json`.
 
-> **Status:** in development. The Codeforces, CodeChef and GitHub cards are ready. The LeetCode cards and the workflow are not ready yet.
+> **Status:** in development. The Codeforces, CodeChef, LeetCode and GitHub cards are ready. The workflow is not ready yet.
 
 ## Cards
 
@@ -35,6 +35,29 @@ CodeChef has no official API, so the fetcher reads the public profile page. When
 
 <p align="center"><img src="docs/cards/codechef.svg" width="414" alt="Sample CodeChef card, half width"></p>
 <p align="center"><img src="docs/cards/codechef-full.svg" width="840" alt="Sample CodeChef card, full width"></p>
+
+The player in these cards is invented.
+
+### LeetCode
+
+Two cards in one garden at night.
+
+The problems card is a bonsai. The tree grows through 5 stages with the solved count: seedling (0), sapling (50), young tree (200), bonsai (500) and old maple (1,000). The leaves have the LeetCode colours: teal for Easy, amber for Medium and red for Hard. The share of each colour is the share of the solved problems. At full width, the card also lists the last 5 problems that the user solved.
+
+The contest card is a bamboo grove. Each contest is one stalk, and its height is the rating after that contest. The grove shows the last 40 contests. The gold stalk is the highest rating of these contests, and the ring is the last contest. One firefly flies for each contest, up to 40. The header shows the top % and the contest badge, for example Knight or Guardian. The facts use all contests.
+
+The fetcher uses the public GraphQL endpoint of leetcode.com. It is not an official API, and it needs no token. It can block the IP addresses of some servers.
+
+| File | Size |
+|---|---|
+| `leetcode.svg` | 414 × 596, the problems card for half of the README width |
+| `leetcode-full.svg` | 840 × 520, the problems card for the full README width, with the recently solved list |
+| `leetcode-contest.svg` | 414 × 596, the contest card for half of the README width |
+| `leetcode-contest-full.svg` | 840 × 520, the contest card for the full README width |
+
+<p align="center"><img src="docs/cards/leetcode.svg" width="414" alt="Sample LeetCode problems card, half width"> <img src="docs/cards/leetcode-contest.svg" width="414" alt="Sample LeetCode contest card, half width"></p>
+<p align="center"><img src="docs/cards/leetcode-full.svg" width="840" alt="Sample LeetCode problems card, full width"></p>
+<p align="center"><img src="docs/cards/leetcode-contest-full.svg" width="840" alt="Sample LeetCode contest card, full width"></p>
 
 The player in these cards is invented.
 
