@@ -4,6 +4,7 @@ import { cardSettings } from '../config.js';
 import { renderGithubCity, VIEWS } from './github/Overall/index.js';
 import { renderGithubLanguages } from './github/Languages/index.js';
 import { renderGithubRepo } from './github/Repo/index.js';
+import { renderLeetcode, renderLeetcodeContest } from './leetcode/index.js';
 import { FULL_WIDTH, HALF_WIDTH } from './utils/layout.js';
 
 // The number of repo cards. The fetcher keeps this number of top repos.
@@ -14,8 +15,11 @@ const cityViews = ({ github }) => (github.autoSwitch ? github.cityViews : github
 
 // One entry for each card: { name, platform, render(entry, theme, settings) => svg string, or null for no card }.
 // `entry` is stats.platforms[platform], and `settings` comes from cardSettings() in src/config.js.
-// Issue #5 adds the LeetCode cards.
 export const CARDS = [
+  { name: 'leetcode', platform: 'leetcode', render: (entry, theme) => renderLeetcode(entry, theme, { width: HALF_WIDTH }) },
+  { name: 'leetcode-full', platform: 'leetcode', render: (entry, theme) => renderLeetcode(entry, theme, { width: FULL_WIDTH }) },
+  { name: 'leetcode-contest', platform: 'leetcode', render: (entry, theme) => renderLeetcodeContest(entry, theme, { width: HALF_WIDTH }) },
+  { name: 'leetcode-contest-full', platform: 'leetcode', render: (entry, theme) => renderLeetcodeContest(entry, theme, { width: FULL_WIDTH }) },
   { name: 'codeforces', platform: 'codeforces', render: (entry, theme) => renderCodeforces(entry, theme, { width: HALF_WIDTH }) },
   { name: 'codeforces-full', platform: 'codeforces', render: (entry, theme) => renderCodeforces(entry, theme, { width: FULL_WIDTH }) },
   { name: 'codechef', platform: 'codechef', render: (entry, theme) => renderCodechef(entry, theme, { width: HALF_WIDTH }) },

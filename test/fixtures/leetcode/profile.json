@@ -1,0 +1,40 @@
+{
+  "data": {
+    "allQuestionsCount": [
+      { "difficulty": "All", "count": 3500 },
+      { "difficulty": "Easy", "count": 880 },
+      { "difficulty": "Medium", "count": 1830 },
+      { "difficulty": "Hard", "count": 790 }
+    ],
+    "matchedUser": {
+      "profile": { "ranking": 51234 },
+      "submitStatsGlobal": {
+        "acSubmissionNum": [
+          { "difficulty": "All", "count": 600 },
+          { "difficulty": "Easy", "count": 220 },
+          { "difficulty": "Medium", "count": 320 },
+          { "difficulty": "Hard", "count": 60 }
+        ]
+      }
+    },
+    "userContestRanking": {
+      "attendedContestsCount": 3,
+      "rating": 1612.358,
+      "globalRanking": 180412,
+      "topPercentage": 31.2,
+      "badge": null
+    },
+    "userContestRankingHistory": [
+      { "attended": true, "rating": 1512.4, "ranking": 6400, "contest": { "title": "Sample Weekly Contest 1", "startTime": 1780799400 } },
+      { "attended": false, "rating": 1512.4, "ranking": 0, "contest": { "title": "Sample Biweekly Contest 1", "startTime": 1781404200 } },
+      { "attended": true, "rating": 1580.66, "ranking": 2870, "contest": { "title": "Sample Weekly Contest 2", "startTime": 1782009000 } },
+      { "attended": true, "rating": 1612.358, "ranking": 3950, "contest": { "title": "Sample Weekly Contest 3", "startTime": 1783218600 } }
+    ],
+    "recentAcSubmissionList": [
+      { "title": "Course Schedule II", "titleSlug": "course-schedule-ii", "timestamp": "1796919900" },
+      { "title": "Course Schedule II", "titleSlug": "course-schedule-ii", "timestamp": "1796918100" },
+      { "title": "Two Sum", "titleSlug": "two-sum", "timestamp": "1796743800" },
+      { "title": "Median of Two Sorted Arrays", "titleSlug": "median-of-two-sorted-arrays", "timestamp": "1796662800" }
+    ]
+  }
+}

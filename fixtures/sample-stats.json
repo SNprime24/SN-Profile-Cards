@@ -1607,12 +1607,119 @@
           "medium": 1830,
           "hard": 790
         },
+        "recent": [
+          {
+            "title": "Median of Two Sorted Arrays",
+            "slug": "median-of-two-sorted-arrays",
+            "difficulty": "Hard",
+            "date": "2026-12-10T18:20:00Z"
+          },
+          {
+            "title": "Course Schedule II",
+            "slug": "course-schedule-ii",
+            "difficulty": "Medium",
+            "date": "2026-12-09T16:05:00Z"
+          },
+          {
+            "title": "Longest Substring Without Repeating Characters",
+            "slug": "longest-substring-without-repeating-characters",
+            "difficulty": "Medium",
+            "date": "2026-12-08T20:40:00Z"
+          },
+          {
+            "title": "Two Sum",
+            "slug": "two-sum",
+            "difficulty": "Easy",
+            "date": "2026-12-06T09:15:00Z"
+          },
+          {
+            "title": "Merge Intervals",
+            "slug": "merge-intervals",
+            "difficulty": "Medium",
+            "date": "2026-12-05T21:30:00Z"
+          }
+        ],
         "contest": {
           "rating": 1750.25,
           "globalRanking": 80123,
-          "attended": 40,
-          "topPercentage": 12.5
-        }
+          "attended": 12,
+          "topPercentage": 12.5,
+          "badge": null
+        },
+        "history": [
+          {
+            "name": "Weekly Contest 500",
+            "date": "2026-06-07",
+            "rating": 1512.4,
+            "ranking": 6400
+          },
+          {
+            "name": "Biweekly Contest 501",
+            "date": "2026-06-21",
+            "rating": 1498.73,
+            "ranking": 8120
+          },
+          {
+            "name": "Weekly Contest 502",
+            "date": "2026-07-05",
+            "rating": 1545.1,
+            "ranking": 3950
+          },
+          {
+            "name": "Biweekly Contest 503",
+            "date": "2026-07-19",
+            "rating": 1580.66,
+            "ranking": 2870
+          },
+          {
+            "name": "Weekly Contest 504",
+            "date": "2026-08-02",
+            "rating": 1571.2,
+            "ranking": 5210
+          },
+          {
+            "name": "Biweekly Contest 505",
+            "date": "2026-08-16",
+            "rating": 1612.05,
+            "ranking": 2240
+          },
+          {
+            "name": "Weekly Contest 506",
+            "date": "2026-08-30",
+            "rating": 1650.9,
+            "ranking": 1630
+          },
+          {
+            "name": "Biweekly Contest 507",
+            "date": "2026-09-13",
+            "rating": 1634.47,
+            "ranking": 4480
+          },
+          {
+            "name": "Weekly Contest 508",
+            "date": "2026-09-27",
+            "rating": 1702.3,
+            "ranking": 980
+          },
+          {
+            "name": "Biweekly Contest 509",
+            "date": "2026-10-11",
+            "rating": 1768.42,
+            "ranking": 515
+          },
+          {
+            "name": "Weekly Contest 510",
+            "date": "2026-10-25",
+            "rating": 1731.9,
+            "ranking": 2760
+          },
+          {
+            "name": "Biweekly Contest 511",
+            "date": "2026-11-08",
+            "rating": 1750.25,
+            "ranking": 1820
+          }
+        ]
       }
     },
     "codeforces": {
