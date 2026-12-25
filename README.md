@@ -50,6 +50,8 @@ Run the code from a workflow in your profile repo. The workflow checks out this 
 
 3. Show a card in your README: `<img src="assets/cards/codeforces.svg" width="414">`.
 
+The files in `v0.1.0` are `fetch.js` and `render.js`. In a later release, they are `fetch.ts` and `render.ts`. Change the 2 names when you change the tag.
+
 Use a release tag in `ref`, for example `v0.1.0`. Then a change on `main` cannot break your profile. The [releases](https://github.com/SNprime24/SN-Profile-Cards/releases) page lists the tags.
 
 This short example commits each day, because `stats.json` gets new times on each run. The SNprime24 workflow has one more step: it keeps the old `stats.json` when only the times changed.
@@ -157,15 +159,18 @@ The user in these cards is invented, and `fixtures/sample-config.json` turns on 
 
 ## Development
 
-You need Node 24 or later. The project has no packages, so you do not run `npm install`.
+You need Node 24 or later. The code is TypeScript, and Node runs it directly, with no build. To run the cards you need no packages. To run the checks, install the tools with `npm install`.
 
 ```bash
-npm test        # run the tests (no network calls)
-npm run lint    # check the syntax and the format of the files
+npm run check   # run all checks: the types, the lint, the format, the import cycles and the tests
+npm test        # run only the tests (no network calls)
+npm run format  # correct the format of the files
 npm run fetch -- --config profile-config.json --out out/stats.json
 npm run render -- --stats fixtures/sample-stats.json --config fixtures/sample-config.json --out out/cards
 npm run samples # make the cards in docs/cards and docs/gallery again, after a design change
 ```
+
+[`docs/code-style.md`](docs/code-style.md) has the code style rules and describes each check.
 
 ### When a platform fails
 
@@ -184,20 +189,19 @@ The run reads the last `stats.json` from `--out` before it writes the new file. 
 ## Layout
 
 ```text
-src/fetch.js        Gets the data of each platform and writes stats.json
-src/render.js       Makes the SVG cards from stats.json
-src/schema.js       The stats.json schema and its check
+src/fetch.ts        Gets the data of each platform and writes stats.json
+src/render.ts       Makes the SVG cards from stats.json
+src/spec/           Specs that check JSON data and give its TypeScript type
+src/shared/         Shared code: the stats.json schema, the config, the theme type and the SVG helpers
 src/fetchers/       One fetcher for each platform
 src/cards/          One folder for each platform
 src/cards/github/   One folder for each GitHub card: Overall (the city), Languages and Repo
 src/cards/leetcode/ One folder for each LeetCode card: Problems (the bonsai) and Contest (the bamboo), and shared/ for both
 src/cards/utils/    Shared parts of the cards: the frame, header, badge, facts panel, sky and label placer
-src/svg.js          Shared helpers to write SVG
 src/themes/         The colour themes of the cards
 fixtures/           Sample data and sample players, not real data
 docs/cards/         Sample cards, made from fixtures/
 docs/gallery/       The cards at each rank, made from fixtures/
 test/               Tests, run with node:test
-scripts/lint.js     The lint check
-scripts/gallery.js  Makes docs/gallery/
+tools/              The checks, and the script that makes the sample files in docs/
 ```

@@ -1,7 +1,7 @@
 {
   "name": "sn-profile-cards",
   "version": "0.1.0",
-  "description": "Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub Action.",
+  "description": "SVG stats cards for a GitHub profile README, updated daily by a GitHub Action.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -9,10 +9,25 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test \"test/**/*.test.js\"",
-    "lint": "node scripts/lint.js",
-    "fetch": "node src/fetch.js",
-    "render": "node src/render.js",
-    "samples": "node src/render.js --stats fixtures/sample-stats.json --config fixtures/sample-config.json --out docs/cards && node scripts/gallery.js"
+    "fetch": "node src/fetch.ts",
+    "render": "node src/render.ts",
+    "samples": "node tools/samples.ts",
+    "typecheck": "tsc",
+    "lint": "eslint . --max-warnings 0 && npm run lines",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lines": "node tools/check-line-length.ts",
+    "cycles": "node tools/check-cycles.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "check:style": "npm run lint && npm run format:check && npm run cycles",
+    "check": "npm run typecheck && npm run check:style && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0"
   }
 }
