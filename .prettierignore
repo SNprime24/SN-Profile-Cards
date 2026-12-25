@@ -1,0 +1,7 @@
+docs/
+out/
+package-lock.json
+*.md
+*.html
+# An identical copy of the file in sup-work-board.
+.github/workflows/add-to-board.yml
