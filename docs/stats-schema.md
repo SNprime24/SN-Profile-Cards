@@ -2,7 +2,7 @@
 
 `stats.json` is the only link between the fetchers and the renderer. The fetchers write it, and the renderer reads it. The renderer makes no network calls.
 
-The code version of this schema is [`src/schema.js`](../src/schema.js). When you change a field, change both files. If a change can break an old `stats.json`, increase `schemaVersion`.
+The code version of this schema is [`src/shared/schema.ts`](../src/shared/schema.ts). When you change a field, change both files. If a change can break an old `stats.json`, increase `schemaVersion`.
 
 ## Rules
 
