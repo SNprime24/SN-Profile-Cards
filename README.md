@@ -4,7 +4,7 @@ Self-made SVG stats cards for a GitHub profile README, updated daily by a GitHub
 
 The fetchers get the data from GitHub, LeetCode, Codeforces and CodeChef, and write `stats.json`. The renderer reads `stats.json` and makes the SVG cards. It makes no network calls. [`docs/stats-schema.md`](docs/stats-schema.md) describes `stats.json`.
 
-> **Status:** `v0.1.0`. The Codeforces, CodeChef, LeetCode and GitHub cards are ready. The [SNprime24 profile](https://github.com/SNprime24) uses them every day.
+> **Status:** `v1.0.0`. The Codeforces, CodeChef, LeetCode and GitHub cards are ready. The [SNprime24 profile](https://github.com/SNprime24) uses them every day.
 
 ## Use it in your profile
 
@@ -30,15 +30,15 @@ Run the code from a workflow in your profile repo. The workflow checks out this 
          - uses: actions/checkout@v7
            with:
              repository: SNprime24/SN-Profile-Cards
-             ref: v0.1.0
+             ref: v1.0.0
              path: .profile-cards
          - uses: actions/setup-node@v7
            with:
              node-version: 24
-         - run: node .profile-cards/src/fetch.js --config profile-config.json --out assets/data/stats.json
+         - run: node .profile-cards/src/fetch.ts --config profile-config.json --out assets/data/stats.json
            env:
              GITHUB_TOKEN: ${{ github.token }}
-         - run: node .profile-cards/src/render.js --stats assets/data/stats.json --config profile-config.json --theme tokyonight --out assets/cards
+         - run: node .profile-cards/src/render.ts --stats assets/data/stats.json --config profile-config.json --theme tokyonight --out assets/cards
          - run: |
              git add assets
              git diff --staged --quiet && exit 0
@@ -50,9 +50,9 @@ Run the code from a workflow in your profile repo. The workflow checks out this 
 
 3. Show a card in your README: `<img src="assets/cards/codeforces.svg" width="414">`.
 
-The files in `v0.1.0` are `fetch.js` and `render.js`. In a later release, they are `fetch.ts` and `render.ts`. Change the 2 names when you change the tag.
+If you used `v0.1.0`, also change `fetch.js` to `fetch.ts` and `render.js` to `render.ts` in your workflow.
 
-Use a release tag in `ref`, for example `v0.1.0`. Then a change on `main` cannot break your profile. The [releases](https://github.com/SNprime24/SN-Profile-Cards/releases) page lists the tags.
+Use a release tag in `ref`, for example `v1.0.0`. Then a change on `main` cannot break your profile. The [releases](https://github.com/SNprime24/SN-Profile-Cards/releases) page lists the tags.
 
 This short example commits each day, because `stats.json` gets new times on each run. The SNprime24 workflow has one more step: it keeps the old `stats.json` when only the times changed.
 
